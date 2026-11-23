@@ -1,0 +1,3011 @@
+{
+ "app": "quran-vocab",
+ "type": "pack",
+ "version": 1,
+ "entries": [
+  {
+   "id": "7f352c65-a0f5-5060-a900-e33715bd2529",
+   "kind": "word",
+   "collection": "Rare words",
+   "word": "الۡمَخَاضُ",
+   "meaning": "The pains of childbirth",
+   "ayah": "فَاَجَآءَهَا الۡمَخَاضُ اِلٰى",
+   "refs": "19:23",
+   "related": [],
+   "notes": "",
+   "link": "",
+   "tags": [],
+   "flag": "",
+   "createdAt": 1763420000000,
+   "updatedAt": 1763420000000
+  },
+  {
+   "id": "9575410c-c62c-5300-aa4b-a0a3d84c5d59",
+   "kind": "word",
+   "collection": "Rare words",
+   "word": "انْكَدَرَتۡ",
+   "meaning": "Losing light, dimming, scattered",
+   "ayah": "وَاِذَا النُّجُوۡمُ انْكَدَرَتۡ",
+   "refs": "81:2",
+   "related": [],
+   "notes": "",
+   "link": "",
+   "tags": [],
+   "flag": "",
+   "createdAt": 1763420001000,
+   "updatedAt": 1763420001000
+  },
+  {
+   "id": "21b75ff3-67a7-5485-ac28-460233a20cce",
+   "kind": "word",
+   "collection": "Rare words",
+   "word": "اَصۡبُ",
+   "meaning": "I might incline",
+   "ayah": "عَنِّىۡ كَيۡدَهُنَّ اَصۡبُ اِلَيۡهِنَّ",
+   "refs": "12:33",
+   "related": [],
+   "notes": "",
+   "link": "",
+   "tags": [],
+   "flag": "",
+   "createdAt": 1763420002000,
+   "updatedAt": 1763420002000
+  },
+  {
+   "id": "e6ac89a2-19e3-5438-a5c4-e39704e004bc",
+   "kind": "word",
+   "collection": "Rare words",
+   "word": "صَبِيًّا",
+   "meaning": "a child",
+   "ayah": "فِىۡ الۡمَهۡدِ صَبِيًّا",
+   "refs": "19:12, 19:29",
+   "related": [],
+   "notes": "",
+   "link": "",
+   "tags": [],
+   "flag": "",
+   "createdAt": 1763420003000,
+   "updatedAt": 1763420003000
+  },
+  {
+   "id": "e27cf830-ded7-5a74-8563-287622a20e39",
+   "kind": "word",
+   "collection": "Rare words",
+   "word": "الۡجُـبِّ",
+   "meaning": "a well",
+   "ayah": "فِىۡ غَيٰبَتِ الۡجُـبِّ",
+   "refs": "12:10, 12:15",
+   "related": [],
+   "notes": "",
+   "link": "",
+   "tags": [],
+   "flag": "",
+   "createdAt": 1763420004000,
+   "updatedAt": 1763420004000
+  },
+  {
+   "id": "3b69f816-43f8-546f-8fbd-514474c30d0f",
+   "kind": "word",
+   "collection": "Rare words",
+   "word": "يُسۡتَعۡتَبُوۡنَ",
+   "meaning": "allowed to make amendments",
+   "ayah": "وَلَا هُمْ يُسْتَعْتَبُونَ",
+   "refs": "45:35",
+   "related": [
+    {
+     "id": "217eaaf5-fdcb-56a5-8722-cc190e118a57",
+     "ar": "الۡمُعۡتَبِيۡنَ",
+     "en": "Those allowed to make amendments",
+     "ayah": "وَاِنۡ يَّسۡتَعۡتِبُوۡا فَمَا هُمۡ مِّنَ الۡمُعۡتَبِيۡنَ",
+     "refs": "41:24",
+     "note": "",
+     "study": true
+    },
+    {
+     "id": "e19af4ab-ab93-5652-ae4b-78201f334ebf",
+     "ar": "يَّسۡتَعۡتِبُوۡا",
+     "en": "They ask for amendments",
+     "ayah": "",
+     "refs": "41:24",
+     "note": "",
+     "study": true
+    }
+   ],
+   "notes": "they won’t even be given the opportunity to try to fix things.",
+   "link": "",
+   "tags": [],
+   "flag": "",
+   "createdAt": 1763420005000,
+   "updatedAt": 1763420005000
+  },
+  {
+   "id": "9b6d6302-90d7-5fc2-9f98-981eb4a39e2b",
+   "kind": "word",
+   "collection": "Rare words",
+   "word": "حَدَبٍ",
+   "meaning": "high, rugged elevation",
+   "ayah": "مِّن كُلِّ حَدَبٍۢ يَنسِلُونَ",
+   "refs": "21:96",
+   "related": [],
+   "notes": "",
+   "link": "",
+   "tags": [],
+   "flag": "",
+   "createdAt": 1763420006000,
+   "updatedAt": 1763420006000
+  },
+  {
+   "id": "2ac00a83-ad2a-5344-8a13-ef5f84d4352a",
+   "kind": "word",
+   "collection": "Rare words",
+   "word": "وَالنَّسۡلَ",
+   "meaning": "Animals/livestock",
+   "ayah": "الۡحَـرۡثَ وَالنَّسۡلَؕ",
+   "refs": "2:205",
+   "related": [
+    {
+     "id": "810e1eca-9d6e-5c19-b585-495b007e474e",
+     "ar": "نَسۡلَهٗ",
+     "en": "His progeny",
+     "ayah": "جَعَلَ نَسۡلَهٗ",
+     "refs": "32:8",
+     "note": "",
+     "study": true
+    },
+    {
+     "id": "be50157b-c8c8-5625-b4e0-fb2fdb6e4b73",
+     "ar": "يَّنۡسِلُوۡنَ",
+     "en": "coming (down) rapidly, smoothly, pouring forth",
+     "ayah": "اِلٰى رَبِّهِمۡ يَنۡسِلُوۡنَ",
+     "refs": "36:51",
+     "note": "",
+     "study": true
+    }
+   ],
+   "notes": "",
+   "link": "",
+   "tags": [],
+   "flag": "",
+   "createdAt": 1763420007000,
+   "updatedAt": 1763420007000
+  },
+  {
+   "id": "69315d81-4d1b-5e0c-ac2a-a79e955d71ee",
+   "kind": "word",
+   "collection": "Rare words",
+   "word": "زُخۡرُفَ",
+   "meaning": "decoration, adornment, gold ornaments, beautified speech",
+   "ayah": "",
+   "refs": "",
+   "related": [
+    {
+     "id": "a7a4b546-fb9f-55cb-b95c-6d468260929b",
+     "ar": "",
+     "en": "Gold/luxurious house",
+     "ayah": "أَوۡ يَكُونَ لَكَ بَيۡتٞ مِّن زُخۡرُفٍ",
+     "refs": "17:93",
+     "note": "",
+     "study": true
+    },
+    {
+     "id": "1fcb7264-94d4-54d6-bc78-2d53ec2e2f6a",
+     "ar": "",
+     "en": "Gold ornaments",
+     "ayah": "وَزُخۡرُفٗاۖ وَإِن كُلُّ ذَٰلِكَ",
+     "refs": "43:35",
+     "note": "",
+     "study": true
+    },
+    {
+     "id": "3a5e594d-abd7-55be-99b4-a26210a980af",
+     "ar": "",
+     "en": "it’s decoration",
+     "ayah": "اَخَذَتِ الۡاَرۡضُ زُخۡرُفَهَا وَازَّيَّنَتۡ",
+     "refs": "10:24",
+     "note": "",
+     "study": true
+    },
+    {
+     "id": "83ce3177-5b4f-51e3-9008-05326267d37b",
+     "ar": "",
+     "en": "Beautified (deceptive) speech",
+     "ayah": "بَعْضٍۢ زُخْرُفَ ٱلْقَوْلِ",
+     "refs": "6:112",
+     "note": "",
+     "study": true
+    }
+   ],
+   "notes": "",
+   "link": "",
+   "tags": [],
+   "flag": "",
+   "createdAt": 1763420008000,
+   "updatedAt": 1763420008000
+  },
+  {
+   "id": "2be046cd-c9d9-5cdc-87b1-56c793998843",
+   "kind": "word",
+   "collection": "Rare words",
+   "word": "حَتۡمًا",
+   "meaning": "an inevitability",
+   "ayah": "عَلَىٰ رَبِّكَ حَتۡمٗا مَّقۡضِيّٗا",
+   "refs": "19:71",
+   "related": [],
+   "notes": "",
+   "link": "",
+   "tags": [],
+   "flag": "",
+   "createdAt": 1763420009000,
+   "updatedAt": 1763420009000
+  },
+  {
+   "id": "c0df9a48-fbb6-55c2-b729-a72793ef6098",
+   "kind": "word",
+   "collection": "Rare words",
+   "word": "الۡيَمِّ",
+   "meaning": "River/Sea",
+   "ayah": "فَلۡيُلۡقِهِ الۡيَمُّ بِالسَّاحِلِ",
+   "refs": "20:39, 20:78, 20:97",
+   "related": [],
+   "notes": "",
+   "link": "",
+   "tags": [],
+   "flag": "",
+   "createdAt": 1763420010000,
+   "updatedAt": 1763420010000
+  },
+  {
+   "id": "8bfc2825-23a7-5bd7-9d92-6126fca18abb",
+   "kind": "word",
+   "collection": "Rare words",
+   "word": "سُدًى",
+   "meaning": "Neglected, unchecked, unquestioned (aisich)",
+   "ayah": "اَيَحۡسَبُ الۡاِنۡسَانُ اَنۡ يُّتۡرَكَ سُدًىؕ",
+   "refs": "75:36",
+   "related": [],
+   "notes": "",
+   "link": "",
+   "tags": [],
+   "flag": "",
+   "createdAt": 1763420011000,
+   "updatedAt": 1763420011000
+  },
+  {
+   "id": "b96f4b2a-6557-570f-a471-da507b6acdf0",
+   "kind": "word",
+   "collection": "Rare words",
+   "word": "صَرۡصَرًا",
+   "meaning": "furious, screaming (wind)",
+   "ayah": "رِيۡحًا صَرۡصَرًا · بِرِيۡحٍ صَرۡصَرٍ",
+   "refs": "41:16, 54:19, 69:6",
+   "related": [],
+   "notes": "",
+   "link": "",
+   "tags": [],
+   "flag": "",
+   "createdAt": 1763420012000,
+   "updatedAt": 1763420012000
+  },
+  {
+   "id": "08fd0f5c-1199-5e23-8807-b0b9001dd854",
+   "kind": "word",
+   "collection": "Rare words",
+   "word": "يَزِفُّوۡنَ",
+   "meaning": "hastening/rushing/running",
+   "ayah": "فَاَقۡبَلُوۡۤا اِلَيۡهِ يَزِفُّوۡنَ",
+   "refs": "37:94",
+   "related": [],
+   "notes": "",
+   "link": "",
+   "tags": [],
+   "flag": "",
+   "createdAt": 1763420013000,
+   "updatedAt": 1763420013000
+  },
+  {
+   "id": "6880d0b3-2662-5a51-b772-9cb961f352a2",
+   "kind": "word",
+   "collection": "Rare words",
+   "word": "كَالطَّوۡدِ",
+   "meaning": "like the mountain",
+   "ayah": "كُلُّ فِرۡقٍ كَالطَّوۡدِ الۡعَظِيۡمِۚ",
+   "refs": "26:63",
+   "related": [],
+   "notes": "",
+   "link": "",
+   "tags": [],
+   "flag": "",
+   "createdAt": 1763420014000,
+   "updatedAt": 1763420014000
+  },
+  {
+   "id": "f4463e70-5d71-5377-b738-8e50d177f793",
+   "kind": "word",
+   "collection": "Rare words",
+   "word": "صَوَامِعُ",
+   "meaning": "Places of worship/monasteries",
+   "ayah": "لَّهُدِّمَتْ صَوَامِعُ وَبِيَعٌۭ",
+   "refs": "22:40",
+   "related": [],
+   "notes": "",
+   "link": "",
+   "tags": [],
+   "flag": "",
+   "createdAt": 1763420015000,
+   "updatedAt": 1763420015000
+  },
+  {
+   "id": "bb14db62-1eb6-557a-8aa2-eec02b93c598",
+   "kind": "word",
+   "collection": "Rare words",
+   "word": "تُخَافِتۡ",
+   "meaning": "Low voice/silently/be silent",
+   "ayah": "بِصَلَاتِكَ وَلَا تُخَافِتْ بِهَا",
+   "refs": "17:110",
+   "related": [
+    {
+     "id": "a117dedd-e54d-57ba-8581-0bdabcfa64b6",
+     "ar": "يَّتَخَافَـتُوۡنَ",
+     "en": "They are murmuring, lowering their voices",
+     "ayah": "يَّتَخَافَـتُوۡنَ بَيۡنَهُمۡ · فَانطَلَقُوۡا وَهُمۡ يَتَخَافَتُوۡنَۙ",
+     "refs": "20:103, 68:23",
+     "note": "",
+     "study": true
+    }
+   ],
+   "notes": "",
+   "link": "",
+   "tags": [],
+   "flag": "",
+   "createdAt": 1763420016000,
+   "updatedAt": 1763420016000
+  },
+  {
+   "id": "4ed6158c-46e0-590a-99c7-9eed2089c9b7",
+   "kind": "word",
+   "collection": "Rare words",
+   "word": "فُرَاتٌ",
+   "meaning": "sweet",
+   "ayah": "عَذۡبٌ فُرَاتٌ سَآٮِٕغٌ · مَّآءً فُرَاتًاؕ",
+   "refs": "77:27",
+   "related": [],
+   "notes": "",
+   "link": "",
+   "tags": [],
+   "flag": "The snippet عَذۡبٌ فُرَاتٌ سَآٮِٕغٌ is from 35:12 (عَذۡبٌ فُرَاتٌ also appears in 25:53), but only 77:27 is listed.",
+   "createdAt": 1763420017000,
+   "updatedAt": 1763420017000
+  },
+  {
+   "id": "98ec164f-82f4-5ab6-a7ab-f402153f99ac",
+   "kind": "word",
+   "collection": "Rare words",
+   "word": "مِلۡحٌ",
+   "meaning": "salty",
+   "ayah": "مِلۡحٌ اُجَاجٌ",
+   "refs": "25:53, 35:12",
+   "related": [],
+   "notes": "",
+   "link": "",
+   "tags": [],
+   "flag": "",
+   "createdAt": 1763420018000,
+   "updatedAt": 1763420018000
+  },
+  {
+   "id": "8ac9b7ce-e8ca-527c-8c0b-07227ab7a10c",
+   "kind": "word",
+   "collection": "Rare words",
+   "word": "اُجَاجٌ",
+   "meaning": "bitter",
+   "ayah": "مِلۡحٌ اُجَاجٌ · جَعَلۡنٰهُ اُجَاجًا",
+   "refs": "25:53, 35:12, 56:70",
+   "related": [],
+   "notes": "",
+   "link": "",
+   "tags": [],
+   "flag": "",
+   "createdAt": 1763420019000,
+   "updatedAt": 1763420019000
+  },
+  {
+   "id": "22afc114-48dc-52aa-8972-f9b612be32d6",
+   "kind": "word",
+   "collection": "Rare words",
+   "word": "الصَّآخَّةُ",
+   "meaning": "defeaning noise/blast/cry",
+   "ayah": "فَاِذَا جَآءَتِ الصَّآخَّةُ",
+   "refs": "80:33",
+   "related": [],
+   "notes": "",
+   "link": "",
+   "tags": [],
+   "flag": "",
+   "createdAt": 1763420020000,
+   "updatedAt": 1763420020000
+  },
+  {
+   "id": "3194d654-8ddc-5ce8-978a-888e7a43f4d8",
+   "kind": "word",
+   "collection": "Rare words",
+   "word": "قُدَّ",
+   "meaning": "torn",
+   "ayah": "انَ قَمِيۡصُهٗ قُدَّ مِنۡ",
+   "refs": "12:26–28",
+   "related": [
+    {
+     "id": "19b77487-8f12-50e5-b642-6dc9fd447095",
+     "ar": "وَقَدَّتۡ",
+     "en": "She tore",
+     "ayah": "الۡبَابَ وَقَدَّتۡ قَمِيۡصَهٗ",
+     "refs": "12:25",
+     "note": "",
+     "study": true
+    }
+   ],
+   "notes": "",
+   "link": "",
+   "tags": [],
+   "flag": "",
+   "createdAt": 1763420021000,
+   "updatedAt": 1763420021000
+  },
+  {
+   "id": "dc0e02ec-07b1-54c7-9419-891e82175abb",
+   "kind": "word",
+   "collection": "Rare words",
+   "word": "قَسْوَرَةٍۭ",
+   "meaning": "Lion (dramaticized)",
+   "ayah": "فَرَّتْ مِن قَسْوَرَةٍۭ",
+   "refs": "74:51",
+   "related": [],
+   "notes": "",
+   "link": "",
+   "tags": [],
+   "flag": "",
+   "createdAt": 1763420022000,
+   "updatedAt": 1763420022000
+  },
+  {
+   "id": "14b3f428-36f7-50f6-9de1-8fcccc69ce68",
+   "kind": "word",
+   "collection": "Rare words",
+   "word": "سَارِبٌۢ",
+   "meaning": "walks freely/openly",
+   "ayah": "وَسَارِبٌۢ بِٱلنَّهَارِ",
+   "refs": "13:10",
+   "related": [
+    {
+     "id": "b519833a-c2f1-5ac7-85e6-5d23e5047329",
+     "ar": "سَرَابٍۭ",
+     "en": "mirage",
+     "ayah": "كَسَرَابٍۭ بِقِيعَةٍۢ",
+     "refs": "24:39, 78:20",
+     "note": "",
+     "study": true
+    },
+    {
+     "id": "423e6661-355f-5361-a520-8744c4f6afb1",
+     "ar": "سَرَبًۭا",
+     "en": "slipping away (as if through a tunnel).",
+     "ayah": "فِى ٱلْبَحْرِ سَرَبًۭا",
+     "refs": "18:61",
+     "note": "",
+     "study": true
+    }
+   ],
+   "notes": "",
+   "link": "",
+   "tags": [],
+   "flag": "",
+   "createdAt": 1763420023000,
+   "updatedAt": 1763420023000
+  },
+  {
+   "id": "b8478c09-96a3-54ba-b970-007adfbbd58e",
+   "kind": "word",
+   "collection": "Rare words",
+   "word": "تَتْرَا",
+   "meaning": "Succession/Successively, ek ke baad ek",
+   "ayah": "أَرْسَلْنَا رُسُلَنَا تَتْرَا ۖ",
+   "refs": "23:44",
+   "related": [
+    {
+     "id": "f4e94853-3863-5b90-8818-ff396556c967",
+     "ar": "وَٱلْوَتْرِ",
+     "en": "Odd",
+     "ayah": "وَٱلشَّفْعِ وَٱلْوَتْرِ",
+     "refs": "89:3",
+     "note": "",
+     "study": true
+    },
+    {
+     "id": "91df0bac-2ff9-5dd8-b334-c56b42732e9e",
+     "ar": "يَتِرَكُمْ",
+     "en": "deprive you/r",
+     "ayah": "وَلَن يَتِرَكُمْ أَعْمَـٰلَكُمْ",
+     "refs": "47:35",
+     "note": "",
+     "study": true
+    }
+   ],
+   "notes": "",
+   "link": "",
+   "tags": [],
+   "flag": "",
+   "createdAt": 1763420024000,
+   "updatedAt": 1763420024000
+  },
+  {
+   "id": "3a01d1bf-9e70-5462-9462-603a52d97585",
+   "kind": "word",
+   "collection": "Rare words",
+   "word": "فَانۡهَارَ, هَارٍ",
+   "meaning": "collapse/d, crumble/d",
+   "ayah": "جُرُفٍ هَارٍ فَانۡهَارَ بِهٖ فِىۡ نَارِ",
+   "refs": "9:109",
+   "related": [],
+   "notes": "",
+   "link": "",
+   "tags": [],
+   "flag": "",
+   "createdAt": 1763420025000,
+   "updatedAt": 1763420025000
+  },
+  {
+   "id": "81bbbe2c-7453-57fd-bfa0-d12abde94edd",
+   "kind": "word",
+   "collection": "Rare words",
+   "word": "فَانْفَلَقَ",
+   "meaning": "and it parted/split/separated",
+   "ayah": "فَانْفَلَقَ فَكَانَ كُلُّ",
+   "refs": "26:63",
+   "related": [
+    {
+     "id": "873f2b11-a50e-5b41-bd70-4e4f807ce619",
+     "ar": "فَالِقُ",
+     "en": "One who splits (speed) and brings about fruit",
+     "ayah": "اِنَّ اللّٰهَ فَالِقُ الۡحَبِّ وَالنَّوٰىؕ",
+     "refs": "6:95",
+     "note": "",
+     "study": true
+    },
+    {
+     "id": "a328ccf1-5d7e-52d2-bb3c-f8b12fd45f94",
+     "ar": "فَالِقُ",
+     "en": "One who splits the night and brings about the day",
+     "ayah": "فَالِقُ الۡاِصۡبَاحِۚ",
+     "refs": "6:96",
+     "note": "",
+     "study": true
+    },
+    {
+     "id": "f81b102c-f340-549b-aa05-aa0d47f4d087",
+     "ar": "الۡفَلَقِ",
+     "en": "day break, day splits open through the night",
+     "ayah": "قُلۡ اَعُوۡذُ بِرَبِّ الۡفَلَقِۙ",
+     "refs": "113:1",
+     "note": "",
+     "study": true
+    }
+   ],
+   "notes": "",
+   "link": "",
+   "tags": [],
+   "flag": "Related form فَالِقُ (6:95): \"splits (speed)\" should be *seed* — الحَبّ is grain/seed, النَّوَى is date-stones.",
+   "createdAt": 1763420026000,
+   "updatedAt": 1763420026000
+  },
+  {
+   "id": "273f0955-3955-56e7-a61e-85bef0b5027c",
+   "kind": "word",
+   "collection": "Rare words",
+   "word": "انْفِصَامَ",
+   "meaning": "No breaking for it. does not break (firm handhold will not break)",
+   "ayah": "لَا انْفِصَامَ لَهَا",
+   "refs": "2:256",
+   "related": [],
+   "notes": "",
+   "link": "",
+   "tags": [],
+   "flag": "",
+   "createdAt": 1763420027000,
+   "updatedAt": 1763420027000
+  },
+  {
+   "id": "3e1caa1d-71ee-555c-9990-688953a86ad1",
+   "kind": "word",
+   "collection": "Rare words",
+   "word": "وَانۡحَرۡ",
+   "meaning": "sacrifice (imperative)",
+   "ayah": "فَصَلِّ لِرَبِّكَ وَانۡحَرۡؕ",
+   "refs": "108:2",
+   "related": [],
+   "notes": "",
+   "link": "",
+   "tags": [],
+   "flag": "",
+   "createdAt": 1763420028000,
+   "updatedAt": 1763420028000
+  },
+  {
+   "id": "d7ab650e-c329-5d6b-b8d0-e2f674d9a351",
+   "kind": "word",
+   "collection": "Rare words",
+   "word": "الۡاَبۡتَرُ",
+   "meaning": "the one cut off (from honour, legacy etc)",
+   "ayah": "اِنَّ شَانِئَكَ هُوَ الۡاَبۡتَرُ",
+   "refs": "108:3",
+   "related": [],
+   "notes": "",
+   "link": "",
+   "tags": [],
+   "flag": "",
+   "createdAt": 1763420029000,
+   "updatedAt": 1763420029000
+  },
+  {
+   "id": "376b9869-2706-5727-8f2c-4bc3e24e54d4",
+   "kind": "word",
+   "collection": "Rare words",
+   "word": "شَانِئَكَ",
+   "meaning": "Your enemy",
+   "ayah": "اِنَّ شَانِئَكَ هُوَ الۡاَبۡتَرُ",
+   "refs": "108:3",
+   "related": [
+    {
+     "id": "a0f9a32c-3a78-59cd-ba00-a928dc5acf07",
+     "ar": "شَنَاٰنُ",
+     "en": "hatred",
+     "ayah": "وَلَا يَجۡرِمَنَّكُمۡ شَنَاٰنُ قَوۡمٍ",
+     "refs": "5:2, 5:8",
+     "note": "",
+     "study": true
+    }
+   ],
+   "notes": "",
+   "link": "",
+   "tags": [],
+   "flag": "",
+   "createdAt": 1763420030000,
+   "updatedAt": 1763420030000
+  },
+  {
+   "id": "c4f3bc6e-961c-5b3f-8ebc-753bb529cde0",
+   "kind": "word",
+   "collection": "Rare words",
+   "word": "خَبَالًا",
+   "meaning": "ruin/corrupt/harm",
+   "ayah": "لَا يَاۡلُوۡنَكُمۡ خَبَالًا",
+   "refs": "3:118",
+   "related": [
+    {
+     "id": "e81ccb59-ee52-5684-9286-1dcb12b963d6",
+     "ar": "خَبَالًا",
+     "en": "confusion/trouble",
+     "ayah": "مَّا زَادُوۡكُمۡ اِلَّا خَبَالاً وَّلَااََوۡضَعُوۡ",
+     "refs": "9:47",
+     "note": "",
+     "study": true
+    }
+   ],
+   "notes": "",
+   "link": "",
+   "tags": [],
+   "flag": "",
+   "createdAt": 1763420031000,
+   "updatedAt": 1763420031000
+  },
+  {
+   "id": "1c6214b4-a8da-50b5-aaa9-dc042465dd92",
+   "kind": "word",
+   "collection": "Rare words",
+   "word": "الۡاَصۡفَادِ",
+   "meaning": "chains",
+   "ayah": "مُّقَرَّنِيۡنَ فِىۡ الۡاَصۡفَادِۚ",
+   "refs": "14:49, 38:38",
+   "related": [],
+   "notes": "",
+   "link": "",
+   "tags": [],
+   "flag": "",
+   "createdAt": 1763420032000,
+   "updatedAt": 1763420032000
+  },
+  {
+   "id": "b354b8af-c7ed-5e06-97eb-8657a5a542bd",
+   "kind": "word",
+   "collection": "Rare words",
+   "word": "لَذَّةٍ",
+   "meaning": "delicious (to the drinkers)",
+   "ayah": "لَّذَّةٍ لِّلشّٰرِبِيۡنَ",
+   "refs": "47:15, 37:46",
+   "related": [
+    {
+     "id": "ef30b0ba-9dff-51d4-a223-b36867540e13",
+     "ar": "وَتَلَذُّ",
+     "en": "delight (to the eyes)",
+     "ayah": "مَا تَشۡتَهِيۡهِ الۡاَنۡفُسُ وَتَلَذُّ الۡاَعۡيُ",
+     "refs": "43:71",
+     "note": "",
+     "study": true
+    }
+   ],
+   "notes": "",
+   "link": "",
+   "tags": [],
+   "flag": "",
+   "createdAt": 1763420033000,
+   "updatedAt": 1763420033000
+  },
+  {
+   "id": "d7a29450-e411-5a42-a3ce-625db75df69d",
+   "kind": "word",
+   "collection": "Rare words",
+   "word": "وَّاَكۡوَابٌ",
+   "meaning": "(and) cups",
+   "ayah": "بِاَكۡوَابٍ وَّاَبَارِيۡقَ",
+   "refs": "56:18, 76:15, 88:14, 43:71",
+   "related": [],
+   "notes": "",
+   "link": "",
+   "tags": [],
+   "flag": "",
+   "createdAt": 1763420034000,
+   "updatedAt": 1763420034000
+  },
+  {
+   "id": "c9885dfe-d302-5180-a175-4b3ff791fae3",
+   "kind": "word",
+   "collection": "Rare words",
+   "word": "رَمَادِۨ",
+   "meaning": "Ashes",
+   "ayah": "اَعۡمَالُهُمۡ كَرَمَادِۨ اشۡتَدَّتۡ",
+   "refs": "14:18",
+   "related": [],
+   "notes": "",
+   "link": "",
+   "tags": [],
+   "flag": "",
+   "createdAt": 1763420035000,
+   "updatedAt": 1763420035000
+  },
+  {
+   "id": "37c62a90-cf9c-5791-8f8e-f54c0b3f72da",
+   "kind": "word",
+   "collection": "Rare words",
+   "word": "مَّحِيۡصٍ/مَحِيۡصًا",
+   "meaning": "Place of escape/refuge",
+   "ayah": "مَا لَــنَا مِنۡ مَّحِيۡصٍ",
+   "refs": "14:21, 4:121, 41:48, 42:35, 50:36",
+   "related": [],
+   "notes": "",
+   "link": "",
+   "tags": [],
+   "flag": "",
+   "createdAt": 1763420036000,
+   "updatedAt": 1763420036000
+  },
+  {
+   "id": "836fb3ef-7c03-55d0-87a0-36c196fc5e4c",
+   "kind": "word",
+   "collection": "Rare words",
+   "word": "اجۡتُثَّتۡ",
+   "meaning": "uprooted",
+   "ayah": "خَبِيۡثَةٍ ۨاجۡتُثَّتۡ",
+   "refs": "14:26",
+   "related": [],
+   "notes": "",
+   "link": "",
+   "tags": [],
+   "flag": "",
+   "createdAt": 1763420037000,
+   "updatedAt": 1763420037000
+  },
+  {
+   "id": "f4a0432c-11c8-5c4a-8276-c9b1d0c11095",
+   "kind": "word",
+   "collection": "Rare words",
+   "word": "اَنۡدَادًا",
+   "meaning": "Equal/Rival, (muqable mein)",
+   "ayah": "وَجَعَلُوۡا لِلّٰهِ اَنۡدَادًا لِّيُـضِلُّوۡا",
+   "refs": "2:22, 2:165, 14:30, 34:33, 39:8, 41:9",
+   "related": [],
+   "notes": "",
+   "link": "",
+   "tags": [],
+   "flag": "",
+   "createdAt": 1763420038000,
+   "updatedAt": 1763420038000
+  },
+  {
+   "id": "067b2dd4-64c7-57c4-97cf-13680d37fa48",
+   "kind": "word",
+   "collection": "Rare words",
+   "word": "دَآٮِٕبَيۡنِ",
+   "meaning": "continuously",
+   "ayah": "لشَّمۡسَ وَالۡقَمَرَ دَآٮِٕبَيۡنِۚ",
+   "refs": "14:33",
+   "related": [
+    {
+     "id": "1e7df720-c6f2-5116-84a8-ba7cce57c860",
+     "ar": "كَدَاۡبِ /دَاۡبِ",
+     "en": "like the customs/way/practice",
+     "ayah": "كَدَاۡبِ اٰلِ فِرۡعَوۡنَۙ وَالَّذِيۡنَ مِنۡ قَبۡلِهِمۡؕ · مِثۡلَ دَاۡبِ قَوۡمِ نُوۡحٍ وَّعَادٍ",
+     "refs": "8:54, 8:52, 3:11, 40:31",
+     "note": "",
+     "study": true
+    },
+    {
+     "id": "d310b954-bd47-5fa5-a82f-e10740d5545f",
+     "ar": "دَاَبًا",
+     "en": "consecutively/consistently",
+     "ayah": "قَالَ تَزۡرَعُوۡنَ سَبۡعَ سِنِيۡنَ دَاَبًاۚ",
+     "refs": "12:47",
+     "note": "",
+     "study": true
+    }
+   ],
+   "notes": "",
+   "link": "",
+   "tags": [],
+   "flag": "",
+   "createdAt": 1763420039000,
+   "updatedAt": 1763420039000
+  },
+  {
+   "id": "21ebafa7-35fa-5b76-a9a3-e394640c9c0d",
+   "kind": "word",
+   "collection": "Rare words",
+   "word": "جُرُفٍ",
+   "meaning": "Cliff",
+   "ayah": "عَلٰى شَفَا جُرُفٍ هَارٍ",
+   "refs": "9:109",
+   "related": [],
+   "notes": "",
+   "link": "",
+   "tags": [],
+   "flag": "",
+   "createdAt": 1763420040000,
+   "updatedAt": 1763420040000
+  },
+  {
+   "id": "4f5bd8d4-f67b-50f3-b34e-3222941bc45c",
+   "kind": "word",
+   "collection": "Rare words",
+   "word": "شَفَا",
+   "meaning": "edge/brink",
+   "ayah": "وَكُنۡتُمۡ عَلٰى شَفَا حُفۡرَةٍ مِّنَ",
+   "refs": "3:103, 9:109",
+   "related": [],
+   "notes": "",
+   "link": "",
+   "tags": [],
+   "flag": "",
+   "createdAt": 1763420041000,
+   "updatedAt": 1763420041000
+  },
+  {
+   "id": "7a6118d3-48fd-5184-ab08-ce8039076f6f",
+   "kind": "word",
+   "collection": "Rare words",
+   "word": "مَقِيۡلاً",
+   "meaning": "a resting place",
+   "ayah": "اَصۡحٰبُ الۡجَنَّةِ يَوۡمَٮِٕذٍ خَيۡرٌ مُّسۡتَقَرًّا وَّاَحۡسَنُ مَقِيۡلاً",
+   "refs": "25:24",
+   "related": [
+    {
+     "id": "5d8899ea-46c5-54cd-94bb-45f5973d8c85",
+     "ar": "قَآٮِٕلُوۡنَ",
+     "en": "they were sleeping at noon",
+     "ayah": "فَجَآءَهَا بَاۡسُنَا بَيَاتًا اَوۡ هُمۡ قَآٮِٕلُوۡنَ",
+     "refs": "7:4",
+     "note": "",
+     "study": true
+    }
+   ],
+   "notes": "",
+   "link": "",
+   "tags": [],
+   "flag": "",
+   "createdAt": 1763420042000,
+   "updatedAt": 1763420042000
+  },
+  {
+   "id": "6a307eb8-7bc4-5abc-af99-7ce41f7d21d1",
+   "kind": "word",
+   "collection": "Rare words",
+   "word": "الۡغَمَامَ",
+   "meaning": "clouds",
+   "ayah": "وَيَوۡمَ تَشَقَّقُ السَّمَآءُ بِالۡـغَمَامِ",
+   "refs": "25:25, 7:160, 2:210, 2:57",
+   "related": [],
+   "notes": "",
+   "link": "",
+   "tags": [],
+   "flag": "",
+   "createdAt": 1763420043000,
+   "updatedAt": 1763420043000
+  },
+  {
+   "id": "80dcf97f-fcfa-576f-86ea-2a2449b6fc3e",
+   "kind": "word",
+   "collection": "Rare words",
+   "word": "يَعَضُّ",
+   "meaning": "will bite",
+   "ayah": "وَيَوۡمَ يَعَضُّ الظَّالِمُ",
+   "refs": "25:27",
+   "related": [
+    {
+     "id": "fc88883c-5365-572d-9bbc-77799081a1c3",
+     "ar": "عَضُّوۡا",
+     "en": "they bite",
+     "ayah": "وَاِذَا خَلَوۡا عَضُّوۡا عَلَيۡكُمُ",
+     "refs": "3:119",
+     "note": "",
+     "study": true
+    }
+   ],
+   "notes": "",
+   "link": "",
+   "tags": [],
+   "flag": "",
+   "createdAt": 1763420044000,
+   "updatedAt": 1763420044000
+  },
+  {
+   "id": "7dfec26b-b4c5-50e6-a000-78f918f57430",
+   "kind": "word",
+   "collection": "Rare words",
+   "word": "النَّمۡلِۙ / نَمۡلَةٌ",
+   "meaning": "Ant",
+   "ayah": "عَلٰى وَادِ النَّمۡلِۙ قَالَتۡ نَمۡلَةٌ يّٰۤاَيُّهَا النَّمۡلُ ادۡخُلُوۡا",
+   "refs": "27:18",
+   "related": [
+    {
+     "id": "bad6fc83-3dc7-5bd1-9d9e-89a80da84fc4",
+     "ar": "الۡاَنَامِلَ",
+     "en": "fingertips",
+     "ayah": "عَضُّوۡا عَلَيۡكُمُ الۡاَنَامِلَ مِنَ الۡغَيۡظِؕ",
+     "refs": "3:119",
+     "note": "",
+     "study": true
+    }
+   ],
+   "notes": "",
+   "link": "",
+   "tags": [],
+   "flag": "",
+   "createdAt": 1763420045000,
+   "updatedAt": 1763420045000
+  },
+  {
+   "id": "1a05c62a-5702-504c-95c3-bfde76cb2e8a",
+   "kind": "word",
+   "collection": "Rare words",
+   "word": "فُلَانًا",
+   "meaning": "so and so/that one/such a one",
+   "ayah": "يٰوَيۡلَتٰى لَيۡتَنِىۡ لَمۡ اَتَّخِذۡ فُلَانًا خَلِيۡلاً",
+   "refs": "25:28",
+   "related": [],
+   "notes": "",
+   "link": "",
+   "tags": [],
+   "flag": "",
+   "createdAt": 1763420046000,
+   "updatedAt": 1763420046000
+  },
+  {
+   "id": "52109b74-b56d-5ed5-874a-5a509e85603b",
+   "kind": "word",
+   "collection": "Rare words",
+   "word": "خَذُوۡلاً",
+   "meaning": "Deserter/betrayer",
+   "ayah": "وَكَانَ الشَّيۡطٰنُ لِلۡاِنۡسَانِ خَذُوۡلاً",
+   "refs": "25:29",
+   "related": [
+    {
+     "id": "4e04a466-3616-5d30-912a-dac447d91bca",
+     "ar": "مَّخۡذُوۡلاً",
+     "en": "the one forsaken/abandoned/helpless",
+     "ayah": "فَتَقۡعُدَ مَذۡمُوۡمًا مَّخۡذُوۡلاً",
+     "refs": "17:22",
+     "note": "",
+     "study": true
+    },
+    {
+     "id": "66890293-7740-511e-a250-d65ea5d256e8",
+     "ar": "يَّخۡذُلۡكُمۡ",
+     "en": "he forsakes you/abandons you/denies you help",
+     "ayah": "وَاِنۡ يَّخۡذُلۡكُمۡ فَمَنۡ ذَا الَّذِىۡ",
+     "refs": "3:160",
+     "note": "",
+     "study": true
+    }
+   ],
+   "notes": "",
+   "link": "",
+   "tags": [],
+   "flag": "",
+   "createdAt": 1763420047000,
+   "updatedAt": 1763420047000
+  },
+  {
+   "id": "50d754e3-8bb9-5165-b98c-daa64486e879",
+   "kind": "word",
+   "collection": "Rare words",
+   "word": "زُرۡتُمُ",
+   "meaning": "You visit/meet/reach (your graves)",
+   "ayah": "حَتّٰى زُرۡتُمُ الۡمَقَابِرَؕ",
+   "refs": "102:2",
+   "related": [
+    {
+     "id": "3c483a7b-5c95-5fbf-b830-1b5b9bd5b74b",
+     "ar": "تَّزٰوَرُ",
+     "en": "inclining/moving/turning away",
+     "ayah": "وَتَرَى الشَّمۡسَ اِذَا طَلَعَتۡ تَّزٰوَرُ عَنۡ كَهۡفِهِمۡ",
+     "refs": "18:17",
+     "note": "",
+     "study": true
+    },
+    {
+     "id": "9e038f8b-391c-503f-8dc4-db92cea1be59",
+     "ar": "الزُّوۡرِۙ/وَزُوۡرًا",
+     "en": "lie/false statement",
+     "ayah": "وَاجۡتَنِبُوۡا قَوۡلَ الزُّوۡرِۙ · فَقَدۡ جَآءُوۡ ظُلۡمًا وَّزُوۡرًا ۛۚ",
+     "refs": "22:30, 25:4",
+     "note": "",
+     "study": true
+    }
+   ],
+   "notes": "",
+   "link": "",
+   "tags": [],
+   "flag": "",
+   "createdAt": 1763420048000,
+   "updatedAt": 1763420048000
+  },
+  {
+   "id": "85498f8d-dfaa-5959-be9f-229277697d76",
+   "kind": "word",
+   "collection": "Rare words",
+   "word": "فَجۡوَةٍ",
+   "meaning": "open/hollow space",
+   "ayah": "وَهُمۡ فِىۡ فَجۡوَةٍ مِّنۡهُؕ",
+   "refs": "18:17",
+   "related": [],
+   "notes": "",
+   "link": "",
+   "tags": [],
+   "flag": "",
+   "createdAt": 1763420049000,
+   "updatedAt": 1763420049000
+  },
+  {
+   "id": "234806a1-1f81-5af7-8282-10512d3dd54a",
+   "kind": "word",
+   "collection": "Rare words",
+   "word": "الۡاَجۡدَاثِ",
+   "meaning": "the graves",
+   "ayah": "فَاِذَا هُمۡ مِّنَ الۡاَجۡدَاثِ اِلٰى رَبِّهِمۡ",
+   "refs": "36:51, 54:7, 70:43",
+   "related": [],
+   "notes": "",
+   "link": "",
+   "tags": [],
+   "flag": "",
+   "createdAt": 1763420050000,
+   "updatedAt": 1763420050000
+  },
+  {
+   "id": "b3f3e52e-8499-50e7-8447-0fcb6c7824bc",
+   "kind": "word",
+   "collection": "Rare words",
+   "word": "الۡحَـافِرَةِ",
+   "meaning": "the former state",
+   "ayah": "يَقُوۡلُوۡنَ ءَاِنَّا لَمَرۡدُوۡدُوۡنَ فِىۡ الۡحَـافِرَةِؕ",
+   "refs": "79:10",
+   "related": [
+    {
+     "id": "e0afa3df-a83d-5f37-a63f-dc6c06b3b4fc",
+     "ar": "حُفۡرَةٍ",
+     "en": "pit",
+     "ayah": "وَكُنۡتُمۡ عَلٰى شَفَا حُفۡرَةٍ مِّنَ النَّارِ",
+     "refs": "3:103",
+     "note": "",
+     "study": true
+    }
+   ],
+   "notes": "",
+   "link": "",
+   "tags": [],
+   "flag": "",
+   "createdAt": 1763420051000,
+   "updatedAt": 1763420051000
+  },
+  {
+   "id": "13eedbb1-68ca-5488-ba7f-38ff201cf2eb",
+   "kind": "word",
+   "collection": "Rare words",
+   "word": "حَصِيۡدًا",
+   "meaning": "reaped/cleaned harvest",
+   "ayah": "فَجَعَلۡنٰهَا حَصِيۡدًا كَاَنۡلَّمۡ تَغۡنَ بِالۡاَمۡسِؕ",
+   "refs": "10:24, 11:100, 21:15, 50:9",
+   "related": [
+    {
+     "id": "ce7a4329-2644-5c71-9c4a-e9f62ae112c6",
+     "ar": "حَصَادِهٖ",
+     "en": "its harvest",
+     "ayah": "وَاٰتُوۡا حَقَّهٗ يَوۡمَ حَصَادِهٖۖ",
+     "refs": "6:141",
+     "note": "",
+     "study": true
+    },
+    {
+     "id": "894736bb-3e3c-588b-b605-4f2ceeaa8c22",
+     "ar": "حَصَدتُّمۡ",
+     "en": "you harvest",
+     "ayah": "فَمَا حَصَدتُّمۡ فَذَرُوۡهُ فِىۡ سُنۡۢبُلِهٖۤ",
+     "refs": "12:47",
+     "note": "",
+     "study": true
+    }
+   ],
+   "notes": "",
+   "link": "",
+   "tags": [],
+   "flag": "",
+   "createdAt": 1763420052000,
+   "updatedAt": 1763420052000
+  },
+  {
+   "id": "d444bf3a-10be-538b-acf1-ab29f07a9c9d",
+   "kind": "word",
+   "collection": "Rare words",
+   "word": "سُنۡۢبُلِهٖۤ",
+   "meaning": "its ears (grain heads/grain holding body)",
+   "ayah": "فَذَرُوۡهُ فِىۡ سُنۡۢبُلِهٖۤ اِلَّا قَلِيۡلاً",
+   "refs": "12:47",
+   "related": [
+    {
+     "id": "90795a8b-6fa2-53e9-9b97-c47bf845738b",
+     "ar": "سَنَابِلَ /سُنۡۢبُلَةٍ",
+     "en": "ears (grain holding body)",
+     "ayah": "",
+     "refs": "2:261",
+     "note": "",
+     "study": true
+    },
+    {
+     "id": "45cb3f55-7fd2-52d8-af09-38b97a549b19",
+     "ar": "سُنۡۢبُلٰتٍ",
+     "en": "ears (grain holding body)",
+     "ayah": "",
+     "refs": "12:43, 12:46",
+     "note": "",
+     "study": true
+    }
+   ],
+   "notes": "",
+   "link": "",
+   "tags": [],
+   "flag": "",
+   "createdAt": 1763420053000,
+   "updatedAt": 1763420053000
+  },
+  {
+   "id": "b1fe55a6-81c6-5eaf-940e-c02845445bd1",
+   "kind": "word",
+   "collection": "Rare words",
+   "word": "عَامٍ",
+   "meaning": "year",
+   "ayah": "فَاَمَاتَهُ اللّٰهُ مِائَةَ عَامٍ ثُمَّ بَعَثَهٗؕ",
+   "refs": "2:259, 9:28, 9:37, 9:126, 12:49, 29:14, 31:14",
+   "related": [],
+   "notes": "",
+   "link": "",
+   "tags": [],
+   "flag": "",
+   "createdAt": 1763420054000,
+   "updatedAt": 1763420054000
+  },
+  {
+   "id": "2a2521de-e469-5661-b136-ada9cd69e629",
+   "kind": "word",
+   "collection": "Rare words",
+   "word": "حَاشَ",
+   "meaning": "far be it",
+   "ayah": "وَقُلۡنَ حَاشَ لِلّٰهِ",
+   "refs": "12:31, 12:51",
+   "related": [],
+   "notes": "that under allahs majesty such a thing happen, ie: yusuf as being accused of evil OR him being ordinary human",
+   "link": "",
+   "tags": [],
+   "flag": "",
+   "createdAt": 1763420055000,
+   "updatedAt": 1763420055000
+  },
+  {
+   "id": "6c88dfe9-d32a-5fe4-a6c2-58cbf317b488",
+   "kind": "word",
+   "collection": "Rare words",
+   "word": "حَصۡحَصَ",
+   "meaning": "has become evident/come to light",
+   "ayah": "قَالَتِ امۡرَاَتُ الۡعَزِيۡزِ الۡــٰٔنَ حَصۡحَصَ الۡحَقُّ",
+   "refs": "12:51",
+   "related": [],
+   "notes": "",
+   "link": "",
+   "tags": [],
+   "flag": "",
+   "createdAt": 1763420056000,
+   "updatedAt": 1763420056000
+  },
+  {
+   "id": "548af0d2-8cf2-5a64-ad23-ba0318cb5dbd",
+   "kind": "word",
+   "collection": "Rare words",
+   "word": "جَهَّزَهُمۡ",
+   "meaning": "he provided/supplied them",
+   "ayah": "لَمَّا جَهَّزَهُمۡ بِجَهَازِهِمۡ",
+   "refs": "12:59, 12:70",
+   "related": [
+    {
+     "id": "ee50947f-65b4-5933-b498-378b47dfce26",
+     "ar": "بِجَهَازِهِمۡ",
+     "en": "their supplies/provisions",
+     "ayah": "لَمَّا جَهَّزَهُمۡ بِجَهَازِهِمۡ",
+     "refs": "12:59, 12:70",
+     "note": "",
+     "study": true
+    }
+   ],
+   "notes": "",
+   "link": "",
+   "tags": [],
+   "flag": "",
+   "createdAt": 1763420057000,
+   "updatedAt": 1763420057000
+  },
+  {
+   "id": "2de3bc28-df67-5eb5-8b3e-117cbc67c6c5",
+   "kind": "word",
+   "collection": "Rare words",
+   "word": "خٰمِدِيۡنَ",
+   "meaning": "extinct/extinguished/silent and still",
+   "ayah": "فَاِذَا هُمۡ خٰمِدُوۡنَ · جَعَلۡنٰهُمۡ حَصِيۡدًا خٰمِدِيۡنَ",
+   "refs": "21:15, 36:29",
+   "related": [],
+   "notes": "",
+   "link": "",
+   "tags": [],
+   "flag": "",
+   "createdAt": 1763420058000,
+   "updatedAt": 1763420058000
+  },
+  {
+   "id": "642e9389-7a29-59f4-9378-b4a00e9fba5d",
+   "kind": "word",
+   "collection": "Rare words",
+   "word": "عِجَافٌ",
+   "meaning": "lean/skinny",
+   "ayah": "سَبۡعٌ عِجَافٌ وَّسَبۡعَ سُنۡۢبُلٰتٍ",
+   "refs": "12:43, 12:46",
+   "related": [],
+   "notes": "",
+   "link": "https://web.analyzequran.com/qurandictionary/ع ج ف",
+   "tags": [],
+   "flag": "",
+   "createdAt": 1763420059000,
+   "updatedAt": 1763420059000
+  },
+  {
+   "id": "d8fd5826-b361-58ca-b49f-acc45660364b",
+   "kind": "word",
+   "collection": "Rare words",
+   "word": "سِمَانٍ/سَمِيۡنٍ",
+   "meaning": "fat",
+   "ayah": "سَبۡعِ بَقَرٰتٍ سِمَانٍ",
+   "refs": "12:46, 12:43, 51:26",
+   "related": [
+    {
+     "id": "ba6e4429-3001-5198-a397-23460b6a329d",
+     "ar": "يُسۡمِنُ",
+     "en": "nourishes",
+     "ayah": "لَّا يُسۡمِنُ وَلَا يُغۡنِىۡ مِنۡ جُوۡعٍؕ",
+     "refs": "88:7",
+     "note": "",
+     "study": true
+    }
+   ],
+   "notes": "",
+   "link": "https://web.analyzequran.com/qurandictionary/س م ن",
+   "tags": [],
+   "flag": "",
+   "createdAt": 1763420060000,
+   "updatedAt": 1763420060000
+  },
+  {
+   "id": "b1097dd7-6740-5fbb-8862-a7311897a03f",
+   "kind": "word",
+   "collection": "Rare words",
+   "word": "يٰبِسٰتٍؕ/يَبَسًا ۙ/يَابِسٍ",
+   "meaning": "dry",
+   "ayah": "وَّسَبۡعَ سُنۡۢبُلٰتٍ خُضۡرٍ وَّاُخَرَ يٰبِسٰتٍؕ",
+   "refs": "12:43, 12:46, 6:59, 20:77",
+   "related": [],
+   "notes": "",
+   "link": "https://web.analyzequran.com/qurandictionary/ي ب س",
+   "tags": [],
+   "flag": "",
+   "createdAt": 1763420061000,
+   "updatedAt": 1763420061000
+  },
+  {
+   "id": "f6624fef-f469-5693-b3d6-19c921703f8a",
+   "kind": "word",
+   "collection": "Rare words",
+   "word": "وَّرَقِ/وَّرَقَةٍ",
+   "meaning": "leaf",
+   "ayah": "وَمَا تَسۡقُطُ مِنۡ وَّرَقَةٍ اِلَّا يَعۡلَمُهَا · وَطَفِقَا يَخۡصِفٰنِ عَلَيۡهِمَا مِنۡ وَّرَقِ الۡجَـنَّةِؕ",
+   "refs": "7:22, 20:121, 6:59",
+   "related": [
+    {
+     "id": "d1110c2d-b012-5b23-95c3-cdc7c40d8b8a",
+     "ar": "بِوَرِقِكُمۡ",
+     "en": "silver coins of your",
+     "ayah": "فَابۡعَثُوۡۤا اَحَدَكُمۡ بِوَرِقِكُمۡ هٰذِهٖۤ اِلَى الۡمَدِيۡنَةِ",
+     "refs": "18:19",
+     "note": "",
+     "study": true
+    }
+   ],
+   "notes": "",
+   "link": "https://web.analyzequran.com/qurandictionary/و ر ق",
+   "tags": [],
+   "flag": "",
+   "createdAt": 1763420062000,
+   "updatedAt": 1763420062000
+  },
+  {
+   "id": "f4ca1a8a-e42e-5648-a162-73c3d9b1fc9b",
+   "kind": "word",
+   "collection": "Rare words",
+   "word": "رَطۡبٍ",
+   "meaning": "moist (anything living/green)",
+   "ayah": "وَلَا رَطۡبٍ وَّلَا يَابِسٍ",
+   "refs": "6:59",
+   "related": [
+    {
+     "id": "582c2b92-b9d9-538b-921c-42f74951310c",
+     "ar": "رُطَبًا",
+     "en": "dates",
+     "ayah": "تُسٰقِطۡ عَلَيۡكِ رُطَبًا جَنِيًّا",
+     "refs": "19:25",
+     "note": "dates went from dry inside to moist inside ie: having life now ie:edible",
+     "study": true
+    }
+   ],
+   "notes": "",
+   "link": "https://web.analyzequran.com/qurandictionary/ر ط ب",
+   "tags": [],
+   "flag": "",
+   "createdAt": 1763420063000,
+   "updatedAt": 1763420063000
+  },
+  {
+   "id": "7f8706bd-d2d2-5451-b488-f90c88121fca",
+   "kind": "word",
+   "collection": "Rare words",
+   "word": "وَجَنَا",
+   "meaning": "and fruits",
+   "ayah": "وَجَنَا الۡجَـنَّتَيۡنِ دَانٍۚ",
+   "refs": "55:54",
+   "related": [
+    {
+     "id": "647aeaf0-beea-5f70-8a5b-d3e7c9181f54",
+     "ar": "جَنِيًّا",
+     "en": "ripe/fresh",
+     "ayah": "عَلَيۡكِ رُطَبًا جَنِيًّا",
+     "refs": "19:25",
+     "note": "",
+     "study": true
+    }
+   ],
+   "notes": "",
+   "link": "https://web.analyzequran.com/qurandictionary/ج ن ي",
+   "tags": [],
+   "flag": "",
+   "createdAt": 1763420064000,
+   "updatedAt": 1763420064000
+  },
+  {
+   "id": "56e19d58-f7c3-5a74-a8c4-4cd83885a694",
+   "kind": "root",
+   "collection": "Frequent roots",
+   "root": "د ع و",
+   "title": "To call, invite, summon, pray, claim",
+   "frequency": "Appears over 200 times in the Qur’an (various forms).",
+   "meaning": "The root د ع و primarily revolves around the act of calling, whether vocally (like calling upon someone), inviting (to a cause or path), or praying (calling upon Allah). It also includes the sense of claiming (as in falsely attributing something). In Qur’anic usage, it’s one of the most foundational roots — deeply tied to da’wah (دعوة) or the mission of calling people to truth, as well as du‘āʾ (دُعَاء) or supplication.",
+   "usage": "This root covers broad territory: inviting to Allah, prayers and supplication, calls on the Day of Judgment, and false or empty claims. The word is used both positively (calling to guidance, praying sincerely) and negatively (claiming falsely, calling in vain).",
+   "blocks": [
+    {
+     "id": "4cde15b1-18c4-51fe-be57-e75cf5afa802",
+     "heading": "Present tense",
+     "text": "",
+     "items": [
+      {
+       "id": "518689d0-9318-518a-bac2-1588a8176d98",
+       "ar": "أَدْعُو",
+       "tr": "adʿū",
+       "en": "I call / I invite",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "a72291e6-3fdb-5233-80a1-cc191164eedb",
+       "ar": "تَدْعُو",
+       "tr": "tadʿū",
+       "en": "You [masc. sing.] call",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "89ee666c-bf9e-5c4c-975c-d4e20210a2ad",
+       "ar": "تَدْعِينَ",
+       "tr": "tadʿīna",
+       "en": "You [fem. sing.] call",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "150144f8-5c6b-5bba-ba51-f1706ce5c154",
+       "ar": "يَدْعُو",
+       "tr": "yadʿū",
+       "en": "He calls / He invites",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "11933dad-a6bb-5ebc-a96c-8748bda04bcc",
+       "ar": "نَدْعُو",
+       "tr": "nadʿū",
+       "en": "We call",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "c9ff4632-d3e1-5f0a-8af8-3113cf61893b",
+       "ar": "تَدْعُونَ",
+       "tr": "tadʿūna",
+       "en": "You [plural] call",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "095a26fd-bcec-589a-baa8-68dbdc532126",
+       "ar": "يَدْعُونَ",
+       "tr": "yadʿūna",
+       "en": "They call",
+       "ref": "",
+       "eg": "",
+       "study": true
+      }
+     ]
+    },
+    {
+     "id": "e2d1fdb3-a00c-515e-8625-ba2c87f9e1be",
+     "heading": "Past tense",
+     "text": "",
+     "items": [
+      {
+       "id": "a5f65725-ae6a-59b8-852f-9f0e70459912",
+       "ar": "دَعَوْتُ",
+       "tr": "daʿawtu",
+       "en": "I called / I prayed",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "33c39fc6-ce3c-5c13-8929-5a623644101b",
+       "ar": "دَعَا",
+       "tr": "daʿā",
+       "en": "He called",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "e7121b38-66ad-554a-aa12-fb9a979e40be",
+       "ar": "دَعَتْ",
+       "tr": "daʿat",
+       "en": "She called",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "13805874-e9da-52c3-a14e-7201a6c98305",
+       "ar": "دَعَوْنَا",
+       "tr": "daʿawnā",
+       "en": "We called",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "db0d777f-1947-51e5-9b8b-b49f45e0a77b",
+       "ar": "دَعَوْتُمْ",
+       "tr": "daʿawtum",
+       "en": "You [plural] called",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "117b4a07-8b6e-5f07-9b38-0bbb856ee312",
+       "ar": "دَعَوْا",
+       "tr": "daʿaw",
+       "en": "They called",
+       "ref": "",
+       "eg": "",
+       "study": true
+      }
+     ]
+    },
+    {
+     "id": "de6f2663-f026-5e3b-846e-6b72645f5105",
+     "heading": "Imperative",
+     "text": "",
+     "items": [
+      {
+       "id": "ddd90b3f-ffb3-57b5-a015-cc1778b85b61",
+       "ar": "ادْعُ",
+       "tr": "udʿu",
+       "en": "Call! / Pray! [masc. sing.]",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "a44a1e52-18fd-5eeb-8420-dc9fa2d00d6d",
+       "ar": "ادْعِي",
+       "tr": "udʿī",
+       "en": "Call! [fem. sing.]",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "3c2c45c5-0252-5182-9d07-98a3b5157049",
+       "ar": "ادْعُوا",
+       "tr": "udʿū",
+       "en": "Call! [plural]",
+       "ref": "",
+       "eg": "",
+       "study": true
+      }
+     ]
+    },
+    {
+     "id": "3a93eee4-39fe-5a42-8748-78d78df4c24f",
+     "heading": "Nouns / verbal nouns",
+     "text": "",
+     "items": [
+      {
+       "id": "25c79809-d8a2-5a81-a7e3-ff525845c98c",
+       "ar": "دُعَاء",
+       "tr": "duʿāʾ",
+       "en": "supplication, prayer, calling upon [Allah]",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "6668c46e-81d6-5397-84ca-504ff8d85280",
+       "ar": "دَعْوَة",
+       "tr": "daʿwa",
+       "en": "invitation, call, mission (especially in religious context)",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "dd13fb03-5858-5e2c-90c3-0aa0b12428d4",
+       "ar": "دَاعٍ",
+       "tr": "dāʿin",
+       "en": "caller, one who invites (active participle)",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "0c23adb5-c0b0-5869-91e6-6c33e1d3881e",
+       "ar": "مَدْعُوّ",
+       "tr": "madʿū",
+       "en": "the one who is called/invited (passive participle)",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "e0f76a96-5666-5fe5-ab23-97dcad967b5f",
+       "ar": "يَدْعِي",
+       "tr": "yadʿī",
+       "en": "he claims [falsely] (used especially in legal/family contexts)",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "52e6f64c-e6a4-5889-8030-bed3efcae687",
+       "ar": "دَعْوَىٰ",
+       "tr": "daʿwā",
+       "en": "claim, assertion, allegation",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "03d2d62c-8ab5-5c35-bbd7-de6a969b2b5c",
+       "ar": "تَدَاعَىٰ",
+       "tr": "tadāʿā",
+       "en": "to call one another / to be summoned mutually",
+       "ref": "",
+       "eg": "",
+       "study": true
+      }
+     ]
+    },
+    {
+     "id": "f216d5a0-a03d-5efe-9a9d-ed6e96a39431",
+     "heading": "Examples from the Qur’an",
+     "text": "",
+     "items": [
+      {
+       "id": "a32d4d1d-fabf-58ed-97ee-3592cee949fd",
+       "ar": "وَقَالَ رَبُّكُمُ ادۡعُوۡنِىۡۤ اَسۡتَجِبۡ لَكُمۡ",
+       "tr": "",
+       "en": "And said your lord, Call upon Me; I will respond to you",
+       "ref": "Ghafir 40:60",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "b7056b53-09e3-5195-9843-f5a9cbfeb878",
+       "ar": "ٱدْعُ إِلِىٰ سَبِيلِ رَبِّكَ",
+       "tr": "",
+       "en": "Invite to the way of your Lord",
+       "ref": "An-Nahl 16:125",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "a5a35b98-04fa-5bc6-8bb5-cb7bdf031476",
+       "ar": "لَهُۥ دَعْوَةُ ٱلْحَقِّ",
+       "tr": "",
+       "en": "To Him belongs the true call",
+       "ref": "Ar-Ra'd 13:14",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "eaa50bbf-3425-52f5-b7ac-09e04f0cb4db",
+       "ar": "وَيَدْعُ ٱلْإِنسَـٰنُ بِٱلشَّرِّ",
+       "tr": "",
+       "en": "And man calls for evil",
+       "ref": "Al-Isra 17:11",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "fdbbdd2f-0a07-58e9-a3e5-eeebe9b287f4",
+       "ar": "ٱلَّذِينَ يَدْعُونَ رَبَّهُم",
+       "tr": "",
+       "en": "Those who call upon their Lord",
+       "ref": "Al-An‘am 6:52",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "ca4694a9-f107-508e-967a-6cec73568a57",
+       "ar": "وَلَا تَدۡعُ مَعَ اللّٰهِ",
+       "tr": "",
+       "en": "and do not call with Allah",
+       "ref": "Al-Qasas 28:88",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "cdce0d4b-5946-560a-a27a-35a03d2b63ca",
+       "ar": "يَوۡمَ يَدۡعُ الدَّاعِ اِلٰى شَىۡءٍ نُّكُرٍ",
+       "tr": "",
+       "en": "The Day when the caller (angel) will call towards the most detestable thing",
+       "ref": "Al-Qamar 54:6",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "c984a0a5-ddc5-57d7-8df3-aa13677f5d56",
+       "ar": "يٰقَوۡمَنَاۤ اَجِيۡبُوۡا دَاعِىَ اللّٰه",
+       "tr": "",
+       "en": "O our people! Accept the call of the Caller",
+       "ref": "Al-Ahqaf 46:31",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "70abd74f-4e14-52d3-a14f-9ff9347d8040",
+       "ar": "وَقِيلَ هَـٰذَا ٱلَّذِى كُنتُم بِهِۦ تَدَّعُونَ",
+       "tr": "",
+       "en": "and it will be said, ‘This is what you used to call for",
+       "ref": "Al-Mulk 67:27",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "34ae4ed3-1e8d-5f96-870c-c5c2de70fb93",
+       "ar": "قَالَ قَدْ أُجِيبَتْ دَعْوَتُكُمَا فَٱسْتَقِيمَا",
+       "tr": "",
+       "en": "He said, ‘Your invocation has been answered—so be steadfast",
+       "ref": "Yunus 10:89",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "2572db75-e087-5c53-99ed-4070a90992e9",
+       "ar": "وَأَعْتَزِلُكُمْ وَمَا تَدْعُونَ مِن دُونِ ٱللَّهِ وَأَدْعُو رَبِّى عَسَىٰ أَلَّا أَكُونَ بِدُعَاءِ رَبِّى شَقِيًّا",
+       "tr": "",
+       "en": "I shall withdraw from you and all that you call upon beside Allah. I shall only call upon my Lord. I trust the prayer to my Lord will not go unanswered.",
+       "ref": "Maryam 19:48",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "da969dda-c614-5529-8a3f-38f53b701411",
+       "ar": "وَمَا جَعَلَ أَدْعِيَآءَكُمْ أَبْنَآءَكُمْ",
+       "tr": "",
+       "en": "nor has He made those whom you adopt as sons your own sons",
+       "ref": "Al-Ahzab 33:4",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "15b5f475-f119-54e1-a5f9-2344a42d89a2",
+       "ar": "أُجِيبُ دَعْوَةَ ٱلدَّاعِ إِذَا دَعَانِ ۖ",
+       "tr": "",
+       "en": "I hear and answer the call of the caller whenever he calls Me.",
+       "ref": "Al-Baqarah 2:186",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "3e71c6ff-4d47-5129-b3b1-9b269aba2196",
+       "ar": "ثُمَّ ٱدْعُهُنَّ",
+       "tr": "",
+       "en": "then call them",
+       "ref": "Al-Baqarah 2:260",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "90794374-961f-58f9-bd88-277dc38af8d8",
+       "ar": "لَهُۥٓ أَصْحَـٰبٌۭ يَدْعُونَهُۥٓ",
+       "tr": "",
+       "en": "[while] he has companions inviting him to guidance, [calling], 'Come to us.",
+       "ref": "Al-An’am 6:71",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "c1ab3082-fea2-5caf-8e3e-da90dcc2232f",
+       "ar": "أَن دَعَوْتُكُمْ فَٱسْتَجَبْتُمْ لِى",
+       "tr": "",
+       "en": "I only called you, and you responded to me",
+       "ref": "Ibrahim 14:22",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "6ce66daa-ddf9-5bbc-946f-6316dcbbf873",
+       "ar": "سَوَآءٌ عَلَيْكُمْ أَدَعَوْتُمُوهُمْ",
+       "tr": "",
+       "en": "It is all the same whether you call them.",
+       "ref": "Al A’raf 7:193",
+       "eg": "",
+       "study": true
+      }
+     ]
+    }
+   ],
+   "notes": "",
+   "link": "https://web.analyzequran.com/qurandictionary/د ع و",
+   "tags": [],
+   "flag": "Nouns: يَدْعِي \"he claims\" isn't a form of this verb. The word is يَدَّعِي (yaddaʿī), Form VIII اِدَّعَى — the same form as تَدَّعُونَ in 67:27, which you already have.",
+   "createdAt": 1763420100000,
+   "updatedAt": 1763420100000
+  },
+  {
+   "id": "4d25cc7b-7520-5c9f-9c4a-973adcc94428",
+   "kind": "root",
+   "collection": "Frequent roots",
+   "root": "ش ب ه",
+   "title": "To resemble, be similar, appear alike, confuse (in form or appearance)",
+   "frequency": "Appears around 9 times in the Qur'an (various forms).",
+   "meaning": "This root deals with resemblance, similarity, or confusion in perception — where one thing looks or seems like another. It often conveys ambiguity, indistinguishability, or likeness. This can be visual resemblance, conceptual similarity, or even purposeful confusion (e.g. in parables or divine tests).",
+   "usage": "The root is significant in Qur’anic contexts of metaphor, parable, and divine trial. It's often associated with things made to look alike (sometimes deceptively), or with events that appear similar but are not. One of the most theologically rich uses is in the phrase شُبِّهَ لَهُم (“it was made to appear so to them”) related to the crucifixion account.",
+   "blocks": [
+    {
+     "id": "1d407aed-44b3-5e42-acaf-42784d4a04d9",
+     "heading": "Present tense",
+     "text": "",
+     "items": [
+      {
+       "id": "f989b600-45b8-5254-9c0b-90314aafdf73",
+       "ar": "أُشَبِّهُ",
+       "tr": "u-shabbihu",
+       "en": "I resemble / I make resemble",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "95f48791-b402-59b9-b8cf-644ccf100f11",
+       "ar": "تُشَبِّهُ",
+       "tr": "tu-shabbihu",
+       "en": "You [masc. sing.] resemble",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "2ab0c6c4-a842-5a6a-b03f-ac98346df65e",
+       "ar": "تُشَبِّهِينَ",
+       "tr": "tu-shabbihīna",
+       "en": "You [fem. sing.] resemble",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "19038535-e9c5-5048-9778-693bd4e6f35e",
+       "ar": "يُشَبِّهُ",
+       "tr": "yu-shabbihu",
+       "en": "He resembles / He makes [X] resemble",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "542d3b56-d00f-5762-8228-e9e409529de7",
+       "ar": "نُشَبِّهُ",
+       "tr": "nu-shabbihu",
+       "en": "We resemble / We make resemble",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "4fbae247-07fb-5225-8ff9-d6d1945d56e6",
+       "ar": "تُشَبِّهُونَ",
+       "tr": "tu-shabbihūna",
+       "en": "You [plural] resemble",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "12aa5533-6b2a-59c3-838c-6f2df2cb767e",
+       "ar": "يُشَبِّهُونَ",
+       "tr": "yu-shabbihūna",
+       "en": "They resemble",
+       "ref": "",
+       "eg": "",
+       "study": true
+      }
+     ]
+    },
+    {
+     "id": "5aad6b95-1c1e-5000-8bad-a55958f35456",
+     "heading": "Past tense",
+     "text": "",
+     "items": [
+      {
+       "id": "e1457bca-8e6e-549c-9c5e-176778eb1460",
+       "ar": "شَبَّهْتُ",
+       "tr": "shabbah-tu",
+       "en": "I resembled / I likened",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "cb3ad9d2-2f34-5f93-90f5-e8a0e47bbef3",
+       "ar": "شَبَّهَ",
+       "tr": "shabbaha",
+       "en": "He resembled / He made to resemble",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "a5f19acc-6e0b-5afc-89b3-b0c7d7d2633b",
+       "ar": "شَبَّهَتْ",
+       "tr": "shabbahat",
+       "en": "She resembled",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "b3ed524f-69c3-5b25-8c1c-0225b7213941",
+       "ar": "شَبَّهْنَا",
+       "tr": "shabbah-nā",
+       "en": "We resembled",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "fc6812a9-4011-54b1-ba23-51a8d642dc95",
+       "ar": "شَبَّهْتُمْ",
+       "tr": "shabbah-tum",
+       "en": "You [plural] resembled",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "758e71a8-531f-5398-a98a-f8d61446688f",
+       "ar": "شَبَّهُوا",
+       "tr": "shabbahū",
+       "en": "They resembled",
+       "ref": "",
+       "eg": "",
+       "study": true
+      }
+     ]
+    },
+    {
+     "id": "9b6bc612-0173-5f74-8919-861ced7738cb",
+     "heading": "Imperative",
+     "text": "",
+     "items": [
+      {
+       "id": "73b36218-09bb-5b47-88d8-0aabd26a5bfe",
+       "ar": "شَبِّهْ",
+       "tr": "shabbih",
+       "en": "Resemble! / Make resemble! [masc. sing.]",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "6cfe8557-ce4b-5968-ba60-d34231b45a40",
+       "ar": "شَبِّهِي",
+       "tr": "shabbihī",
+       "en": "Resemble! [fem. sing.]",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "1f460464-0115-5fe1-8965-ba40db537cf0",
+       "ar": "شَبِّهُوا",
+       "tr": "shabbihū",
+       "en": "Resemble! [plural]",
+       "ref": "",
+       "eg": "",
+       "study": true
+      }
+     ]
+    },
+    {
+     "id": "2bca121c-32ae-52c2-a34d-8a7007ab73e8",
+     "heading": "Nouns / verbal nouns",
+     "text": "",
+     "items": [
+      {
+       "id": "14acb7dd-1b5c-58ed-a8b2-c836fed34ef4",
+       "ar": "شَبَهٌ",
+       "tr": "shabah",
+       "en": "likeness, resemblance",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "2fe8b5ee-5214-5191-8ad3-935d34f75c43",
+       "ar": "شُبْهَةٌ",
+       "tr": "shubha",
+       "en": "doubt, confusion, suspicious resemblance",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "7f647241-1cca-5e30-9b62-677fb6f28cb5",
+       "ar": "تَشْبِيه",
+       "tr": "tashbīh",
+       "en": "comparison, simile, metaphor",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "c1487a54-a9db-5bcf-a7b0-0c53b1697f16",
+       "ar": "مُشَبَّه",
+       "tr": "mushabbah",
+       "en": "that which is made to resemble / the resembling one",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "b47f607e-b763-56cc-832e-b02ac003b9db",
+       "ar": "مُتَشَابِه",
+       "tr": "mutashābih",
+       "en": "similar, alike, ambiguous (often used for Qur’anic verses)",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "25516145-a4a0-5c2b-bae1-3e8f354fde87",
+       "ar": "شُبِّهَ",
+       "tr": "shubbiha",
+       "en": "it was made to appear like / was made to resemble (passive)",
+       "ref": "",
+       "eg": "",
+       "study": true
+      }
+     ]
+    },
+    {
+     "id": "72c27748-d18c-543b-87df-58fc82126c57",
+     "heading": "Examples from the Qur’an",
+     "text": "",
+     "items": [
+      {
+       "id": "1b9f41a1-dfc8-5e5d-b5a5-6f92cdd5228f",
+       "ar": "وَلَـٰكِن شُبِّهَ لَهُمْ",
+       "tr": "",
+       "en": "But [the matter] was made to appear so to them",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "f8cc7132-8892-56c8-bb77-f75d515923c2",
+       "ar": "وَأُتُوا۟ بِهِۦ مُتَشَـٰبِهًۭا",
+       "tr": "",
+       "en": "And they will be given [fruit] in resemblance",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "0287fbfd-bd8d-59fa-85d0-3aa977995eea",
+       "ar": "كِتَـٰبٌۭ مُّتَشَـٰبِهًۭا مَّثَانِىَ",
+       "tr": "",
+       "en": "A Book with parts resembling each other, oft-repeated",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "cbfa542f-5b79-50ff-9d3a-3dd42d3366fb",
+       "ar": "اِنَّ الۡبَقَرَ تَشٰبَهَ عَلَيۡنَا",
+       "tr": "",
+       "en": "Indeed, [all] cows look alike to us",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "441f22e6-036c-55f7-be87-9b8318dece8f",
+       "ar": "تَشَابَهَتۡ قُلُوۡبُهُمۡ",
+       "tr": "",
+       "en": "Their hearts resemble each other",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "63db4f09-0e03-5d8f-a85b-767b37f06071",
+       "ar": "مُشۡتَبِهًاوَّغَيۡرَ مُتَشٰبِهٍ",
+       "tr": "",
+       "en": "resembling one another and yet so different",
+       "ref": "",
+       "eg": "",
+       "study": true
+      }
+     ]
+    }
+   ],
+   "notes": "",
+   "link": "https://web.analyzequran.com/qurandictionary/ش ب ه",
+   "tags": [],
+   "flag": "Your Present / Past / Imperative tables are Form II شَبَّهَ, which means *to liken / compare* — not \"resemble\" (that's شَابَهَ / تَشَابَهَ). Active Form II never occurs in the Qur'an; only the passive شُبِّهَ (4:157). The Qur'anic forms are تَشَابَهَ, مُتَشَابِه (Form VI) and مُشْتَبِه (Form VIII), so those 16 table cards drill forms you will never read in the Qur'an — consider switching them off. Frequency: I count 12 occurrences, not ~9. Missing refs for your examples: 4:157, 2:25, 39:23, 2:70, 2:118, 6:99.",
+   "createdAt": 1763420101000,
+   "updatedAt": 1763420101000
+  },
+  {
+   "id": "7e35158f-5233-5ee9-8598-eb27ad2b5a51",
+   "kind": "root",
+   "collection": "Frequent roots",
+   "root": "ج ع ل",
+   "title": "To make, appoint, create, assign, transform",
+   "frequency": "Appears over 340 times in the Qur'an (various forms).",
+   "meaning": "To make, appoint, create, or transform something into something else. Often used for both divine and human acts: setting roles, appointing leaders, creating things, or turning one thing into another.",
+   "usage": "One of the most frequent and theologically rich roots in the Qur’an. It shows divine power (\"He made the sun a shining light\") and human behavior (\"they made their idols gods\"). It also appears in metaphoric senses (e.g., \"made his deeds seem fair\").",
+   "blocks": [
+    {
+     "id": "c28f8bb5-1cb9-51c8-a331-9b3243e61102",
+     "heading": "Present tense",
+     "text": "",
+     "items": [
+      {
+       "id": "cc40bb04-f350-5673-a507-702f164f9450",
+       "ar": "أَجْعَلُ",
+       "tr": "ajʿalu",
+       "en": "I make / appoint",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "89977591-4501-5f93-b60e-430f0301ac7d",
+       "ar": "تَجْعَلُ",
+       "tr": "tajʿalu",
+       "en": "You [masc. sing.] make / appoint",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "bb91941a-d58e-545f-bc54-cb6befc1b274",
+       "ar": "تَجْعَلِينَ",
+       "tr": "tajʿalīna",
+       "en": "You [fem. sing.] make",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "dd40180f-5921-5fad-9e3a-137379dc9e85",
+       "ar": "يَجْعَلُ",
+       "tr": "yajʿalu",
+       "en": "He makes / appoints",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "6cb16580-4d7d-5992-8995-e38bec3a578e",
+       "ar": "نَجْعَلُ",
+       "tr": "najʿalu",
+       "en": "We make",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "e6f16856-6b28-53cd-a3b1-ad5b7d3a69e3",
+       "ar": "تَجْعَلُونَ",
+       "tr": "tajʿalūna",
+       "en": "You [plural] make",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "c75b24f5-7504-59b5-a33b-aa6f738342d8",
+       "ar": "يَجْعَلُونَ",
+       "tr": "yajʿalūna",
+       "en": "They make",
+       "ref": "",
+       "eg": "",
+       "study": true
+      }
+     ]
+    },
+    {
+     "id": "e88413f4-e081-5475-887a-03d60a3f80da",
+     "heading": "Past tense",
+     "text": "",
+     "items": [
+      {
+       "id": "af21a04d-9d20-5424-81a8-81359723638d",
+       "ar": "جَعَلْتُ",
+       "tr": "jaʿaltu",
+       "en": "I made",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "975c544a-4c48-5a75-a890-b5f6b943924c",
+       "ar": "جَعَلَ",
+       "tr": "jaʿala",
+       "en": "He made",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "35254a7c-c992-5ca3-ad41-be3831bf39f6",
+       "ar": "جَعَلَتْ",
+       "tr": "jaʿalat",
+       "en": "She made",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "677b7cd8-7ac9-5e41-a2ac-4ef1dfe4b5da",
+       "ar": "جَعَلْنَا",
+       "tr": "jaʿalnā",
+       "en": "We made",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "508ec63f-da5e-50a5-89cf-1054ea7bd2db",
+       "ar": "جَعَلْتُمْ",
+       "tr": "jaʿaltum",
+       "en": "You [plural] made",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "7a0f3078-da07-57a0-869c-f0995de2e540",
+       "ar": "جَعَلُوا",
+       "tr": "jaʿalū",
+       "en": "They made",
+       "ref": "",
+       "eg": "",
+       "study": true
+      }
+     ]
+    },
+    {
+     "id": "ab4074d1-7c07-58e6-8909-371b4c8f574a",
+     "heading": "Imperative",
+     "text": "",
+     "items": [
+      {
+       "id": "c6152608-bbe6-5a14-a66a-f58e16e8a3c6",
+       "ar": "ٱجْعَلْ",
+       "tr": "ijʿal",
+       "en": "Make! [masc. sing.]",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "bfb3c737-73cb-5c63-a6ed-12ee1196dbb8",
+       "ar": "ٱجْعَلِي",
+       "tr": "ijʿalī",
+       "en": "Make! [fem. sing.]",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "036a4f23-aff3-5ec0-b958-f64c38134b2c",
+       "ar": "ٱجْعَلُوا",
+       "tr": "ijʿalū",
+       "en": "Make! [plural]",
+       "ref": "",
+       "eg": "",
+       "study": true
+      }
+     ]
+    },
+    {
+     "id": "28184ad8-05ce-5e15-a11b-7552281a696d",
+     "heading": "Nouns / verbal nouns",
+     "text": "",
+     "items": [
+      {
+       "id": "56be14dd-edd1-56f4-8d75-a2670cd4f263",
+       "ar": "جَعْلٌ",
+       "tr": "jaʿl",
+       "en": "making, appointing",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "889a368d-8420-56d7-a6ca-fff1af679c65",
+       "ar": "مَجْعُول",
+       "tr": "majʿūl",
+       "en": "something that has been made / assigned",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "57c581f4-352a-5e0e-a85e-752e8a819e81",
+       "ar": "جَاعِل",
+       "tr": "jāʿil",
+       "en": "one who makes (active participle)",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "94f256c8-f3f5-5e52-a9e6-98182bf2d416",
+       "ar": "جُعِلَ",
+       "tr": "juʿila",
+       "en": "was made / was appointed (passive form)",
+       "ref": "",
+       "eg": "",
+       "study": true
+      }
+     ]
+    },
+    {
+     "id": "2ceb238d-e06e-5b13-83d1-187bdd262ba1",
+     "heading": "Examples from the Qur’an",
+     "text": "",
+     "items": [
+      {
+       "id": "b661e518-111d-5f15-b81e-633d0935b4a2",
+       "ar": "جَعَلَ السَّمَاءَ بِنَاءً",
+       "tr": "",
+       "en": "He made the sky a canopy",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "1c6f643a-3562-50eb-a0a2-fb96c16827ae",
+       "ar": "جَعَلُوا أَصَابِعَهُمْ فِي آذَانِهِم",
+       "tr": "",
+       "en": "They put (made) their fingers in their ears",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "c2068b06-100d-5477-96a5-8567f06433fd",
+       "ar": "إِنِّي جَاعِلُكَ لِلنَّاسِ إِمَامًا",
+       "tr": "",
+       "en": "I will make you a leader for the people",
+       "ref": "2:124",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "004adecf-3b30-5799-816e-a20358fabc0a",
+       "ar": "جَعَلْنَاهُ نُورًا",
+       "tr": "",
+       "en": "We made it a light",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "d8819797-cbea-5f84-b54b-601e4fb2f56c",
+       "ar": "وَإِذْ قَالَ إِبْرَاهِيمُ: رَبِّ ٱجْعَلْ هَذَا الْبَلَدَ آمِنًا",
+       "tr": "",
+       "en": "..and [mention] when Abraham said: ‘My Lord, make this a secure city",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "a1fda36b-fdb1-5b82-befd-1b6c8f89221a",
+       "ar": "قَالُوۡٓا اَتَجۡعَلُ فِيۡهَا",
+       "tr": "",
+       "en": "They said, Will You place/make/establish upon it",
+       "ref": "",
+       "eg": "",
+       "study": true
+      }
+     ]
+    }
+   ],
+   "notes": "",
+   "link": "https://web.analyzequran.com/qurandictionary/ج ع ل",
+   "tags": [],
+   "flag": "جَعَلَ السَّمَاءَ بِنَاءً isn't verbatim — the ayat read جَعَلَ لَكُمُ الْأَرْضَ فِرَاشًا وَالسَّمَاءَ بِنَاءً (2:22) and جَعَلَ لَكُمُ الْأَرْضَ قَرَارًا وَالسَّمَاءَ بِنَاءً (40:64). Missing refs: جَعَلُوا أَصَابِعَهُمْ فِي آذَانِهِمْ 71:7, جَعَلْنَاهُ نُورًا 42:52, رَبِّ اجْعَلْ هَٰذَا الْبَلَدَ آمِنًا 14:35, أَتَجْعَلُ فِيهَا 2:30.",
+   "createdAt": 1763420102000,
+   "updatedAt": 1763420102000
+  },
+  {
+   "id": "0f824cf0-6a1a-5bda-90f3-6f7c62e12ca0",
+   "kind": "root",
+   "collection": "Frequent roots",
+   "root": "خ ط ا",
+   "title": "To err, make a mistake, sin unintentionally",
+   "frequency": "Appears 22 times in the Qur'an (across different derived forms).",
+   "meaning": "To commit a mistake or a sin, often without deliberate intention; also used to describe moral failure or wrongdoing.",
+   "usage": "Used to differentiate between intentional and unintentional sins. In Islamic law and theology, khataʾ implies error or sin without premeditated intent, which is often treated with more leniency than deliberate sin (ithm, dhamb).",
+   "blocks": [
+    {
+     "id": "9290fa40-155d-5739-b029-b34b57af00c1",
+     "heading": "Present tense",
+     "text": "",
+     "items": [
+      {
+       "id": "c179dac0-ff86-5dad-9dd5-db4b5bffde50",
+       "ar": "أُخْطِئُ",
+       "tr": "ukhti’u",
+       "en": "I make a mistake",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "1649ca06-f4bc-5a62-bf17-c7692a27ead6",
+       "ar": "تُخْطِئُ",
+       "tr": "tukhti’u",
+       "en": "You [masculine singular] make a mistake",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "45b73785-38c3-5d75-b7fb-be735cf11049",
+       "ar": "تُخْطِئِينَ",
+       "tr": "tukhti’īna",
+       "en": "You [feminine singular] make a mistake",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "4353d80c-0b81-5f47-88b9-349ea57b4855",
+       "ar": "يُخْطِئُ",
+       "tr": "yukhti’u",
+       "en": "He makes a mistake",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "495fae17-f5a1-5662-b8bb-ba8d81328b46",
+       "ar": "نُخْطِئُ",
+       "tr": "nukhti’u",
+       "en": "We make a mistake",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "a4b49d9b-b54b-5e84-80f4-eee68de7b783",
+       "ar": "تُخْطِئُونَ",
+       "tr": "tukhti’ūna",
+       "en": "You [plural] make a mistake",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "8bbe57c8-c724-5164-855f-7f5a0d19eaae",
+       "ar": "يُخْطِئُونَ",
+       "tr": "yukhti’ūna",
+       "en": "They make a mistake",
+       "ref": "",
+       "eg": "",
+       "study": true
+      }
+     ]
+    },
+    {
+     "id": "04efe958-ddb6-5cd5-823d-20ecf7dab508",
+     "heading": "Past tense",
+     "text": "",
+     "items": [
+      {
+       "id": "76883af3-6403-597c-bff8-d115879e181d",
+       "ar": "أَخْطَأْتُ",
+       "tr": "akhṭa’tu",
+       "en": "I made a mistake",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "e1fe0dbe-2cb6-50d7-86af-89610fee1529",
+       "ar": "أَخْطَأَ",
+       "tr": "akhṭa’a",
+       "en": "He made a mistake",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "3d40c6ab-967b-55ec-84da-68931a760068",
+       "ar": "أَخْطَأَتْ",
+       "tr": "akhṭa’at",
+       "en": "She made a mistake",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "cfbf5807-fc84-5170-b346-f4239c559ca6",
+       "ar": "أَخْطَأْنَا",
+       "tr": "akhṭa’nā",
+       "en": "We made a mistake",
+       "ref": "",
+       "eg": "لَا تُؤَاخِذۡنَاۤ اِنۡ نَّسِيۡنَاۤ اَوۡ اَخۡطَاۡنَاۚ",
+       "study": true
+      },
+      {
+       "id": "6dfc8191-940e-523c-8ebe-e2e49d0c9a37",
+       "ar": "أَخْطَأْتُمْ",
+       "tr": "akhṭa’tum",
+       "en": "You [plural] made a mistake",
+       "ref": "",
+       "eg": "جُنَاحٌ فِيۡمَاۤ اَخۡطَاۡتُمۡ بِهٖۙ",
+       "study": true
+      },
+      {
+       "id": "7716d762-53e8-5b83-bd69-318213555071",
+       "ar": "أَخْطَئُوا",
+       "tr": "akhṭa’ū",
+       "en": "They made a mistake",
+       "ref": "",
+       "eg": "",
+       "study": true
+      }
+     ]
+    },
+    {
+     "id": "9a1a355b-562b-59aa-b671-593251d206ce",
+     "heading": "Imperative",
+     "text": "",
+     "items": [
+      {
+       "id": "026a6a6e-e975-5cfc-b4be-eb8dadba28e8",
+       "ar": "أَخْطِئْ",
+       "tr": "akhṭi’",
+       "en": "Make a mistake! [masculine singular] (rare/uncommon usage)",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "1e820782-d421-5f36-827a-26af6dd89848",
+       "ar": "أَخْطِئِي",
+       "tr": "akhṭi’ī",
+       "en": "Make a mistake! [feminine singular]",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "65942fc9-fd6f-5c8b-8812-148c38bf147c",
+       "ar": "أَخْطِئُوا",
+       "tr": "akhṭi’ū",
+       "en": "Make a mistake! [plural]",
+       "ref": "",
+       "eg": "",
+       "study": true
+      }
+     ]
+    },
+    {
+     "id": "af8ed813-0cc4-5ddb-9653-a3d01a9569b6",
+     "heading": "Nouns / verbal nouns",
+     "text": "",
+     "items": [
+      {
+       "id": "85010d1d-461b-5438-abce-105bdb64b153",
+       "ar": "خَطِيئَة",
+       "tr": "khaṭīʾah",
+       "en": "A sin / mistake (singular)",
+       "ref": "",
+       "eg": "نَاصِيَةٍ كَاذِبَةٍ خَاطِئَةٍۚ · وَالۡمُؤۡتَفِكٰتُ بِالۡخَـاطِئَةِۚ",
+       "study": true
+      },
+      {
+       "id": "46f54f9d-dbfc-55b4-bbf6-73737a4640ee",
+       "ar": "خَطَايَا",
+       "tr": "khaṭāyā + kum, hum, naa",
+       "en": "Your, their, our Sins (plural)",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "50e146ee-057b-5603-85ab-40e9146ed134",
+       "ar": "خَاطِئُونَ / خَاطِئِينَ",
+       "tr": "khāṭiʾūn / khāṭiʾīn",
+       "en": "Those who err/sin",
+       "ref": "",
+       "eg": "لَّا يَاۡكُلُهٗۤ اِلَّا الۡخٰطِئُوْنَ",
+       "study": true
+      },
+      {
+       "id": "885a3a23-8a80-5648-93ff-89379634e160",
+       "ar": "خَطَـــًٔاۚ / خِطۡاً/خَطِيۡٓــَٔةً",
+       "tr": "khata’an/khit’an/khatee’an",
+       "en": "a mistake",
+       "ref": "",
+       "eg": "اَنۡ يَّقۡتُلَ مُؤۡمِنًا اِلَّا خَطَـــًٔاۚ · كَانَ خِطۡاً كَبِيۡرًا · مَنۡ يَّكۡسِبۡ خَطِيۡٓــَٔةً اَوۡ",
+       "study": true
+      },
+      {
+       "id": "6c95eceb-fdf9-538d-81a5-e648b6b3f06f",
+       "ar": "خَطِٓیْئـَٔـتِىۡ",
+       "tr": "khatee’atee",
+       "en": "my faults",
+       "ref": "",
+       "eg": "اَنۡ يَّغۡفِرَ لِىۡ خَطِٓیْئـَٔـتِىۡ يَوۡمَ",
+       "study": true
+      }
+     ]
+    }
+   ],
+   "notes": "",
+   "link": "https://web.analyzequran.com/qurandictionary/خ ط ا",
+   "tags": [],
+   "flag": "(1) \"Unintentional\" only fits Form IV أَخْطَأَ (2:286, 33:5). Form I خَطِئَ → خَاطِئ / خَاطِئُون / خِطْء is deliberate sin: 69:37 الْخَاطِئُونَ are the people of Hell, 12:29 is the ʿAzīz's wife, 17:31 calls killing children خِطْئًا كَبِيرًا. (2) Your examples under خَطِيئَة (96:16 خَاطِئَةٍ, 69:9 بِالْخَاطِئَةِ) are خَاطِئَة, the active participle — not خَطِيئَة. (3) \"dhamb\" is dhanb (ذَنْب).",
+   "createdAt": 1763420103000,
+   "updatedAt": 1763420103000
+  },
+  {
+   "id": "bcb2dd2d-285e-5c22-b012-cb7ba5c6b4df",
+   "kind": "root",
+   "collection": "Frequent roots",
+   "root": "ر و د",
+   "title": "Intend, desire, want or wish",
+   "frequency": "Occurs 139 times in the Qur'an.",
+   "meaning": "",
+   "usage": "Often used to express divine will or human intention.",
+   "blocks": [
+    {
+     "id": "0521607d-2be2-546c-b7ba-2ef6a94fe712",
+     "heading": "Present tense",
+     "text": "",
+     "items": [
+      {
+       "id": "869a01fc-a96a-5039-8627-5b9940f8b55a",
+       "ar": "أُرِيدُ",
+       "tr": "urīdu",
+       "en": "I intend",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "77420881-9d22-5af7-9dad-8968617c6120",
+       "ar": "تُرِيدُ",
+       "tr": "turīdu",
+       "en": "You [masculine singular] intend",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "db7d9c05-bbd3-5d04-a733-ccca0cdedf18",
+       "ar": "تُرِيدِينَ",
+       "tr": "turīdīna",
+       "en": "You [feminine singular] intend",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "084d75e0-01d5-5f55-b7ac-5f5fab0ca984",
+       "ar": "يُرِيدُ / يُّرِدۡ",
+       "tr": "yurīdu / yurid",
+       "en": "He intends",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "44a6e5f3-4b0e-5c11-9475-75e0472983dd",
+       "ar": "نُرِيدُ",
+       "tr": "nurīdu",
+       "en": "We intend",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "9c9b5fda-8089-5182-a4a5-7d756e72f9dd",
+       "ar": "تُرِيدُونَ",
+       "tr": "turīdūna",
+       "en": "You [plural] intend",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "4e76c510-0263-5793-983a-49b256454194",
+       "ar": "يُرِيدُونَ",
+       "tr": "yurīdūna",
+       "en": "They intend",
+       "ref": "",
+       "eg": "",
+       "study": true
+      }
+     ]
+    },
+    {
+     "id": "b2c67646-62a4-53d2-a1d3-7425d50fcebe",
+     "heading": "Past tense",
+     "text": "",
+     "items": [
+      {
+       "id": "f4f1cabb-3544-584a-942b-66f42bf1c399",
+       "ar": "أَرَدْتُ",
+       "tr": "aradtu",
+       "en": "I intended",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "46ff1b5d-c445-500d-9ad3-7fab1cc2e10b",
+       "ar": "أَرَادَ",
+       "tr": "arāda",
+       "en": "He intended",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "ec949251-ccad-5669-a115-4f506222a320",
+       "ar": "أَرَادَتْ",
+       "tr": "arādat",
+       "en": "She intended",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "0d3fcb4c-8a4c-5395-9c40-6e9f0150cfb1",
+       "ar": "أَرَدْنَا",
+       "tr": "aradnā",
+       "en": "We intended",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "386a6645-8277-5fea-be65-22f0076d1144",
+       "ar": "أَرَدْتُمْ",
+       "tr": "aradtum",
+       "en": "You [plural] intended",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "38d0fc6b-50dc-5291-89aa-56f4e2b5a7e8",
+       "ar": "أَرَادُوا",
+       "tr": "arādū",
+       "en": "They intended",
+       "ref": "",
+       "eg": "",
+       "study": true
+      }
+     ]
+    },
+    {
+     "id": "184dbf03-e339-5e8b-91a1-06bcc7146059",
+     "heading": "Imperative",
+     "text": "",
+     "items": [
+      {
+       "id": "5700460c-10b7-5cff-aad8-f5e71ae20b9a",
+       "ar": "أَرِدْ",
+       "tr": "arid",
+       "en": "Intend! [masculine singular]",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "1d074893-0735-52a2-b31e-bb4dea5303a2",
+       "ar": "أَرِيدِي",
+       "tr": "arīdī",
+       "en": "Intend! [feminine singular]",
+       "ref": "",
+       "eg": "",
+       "study": true
+      },
+      {
+       "id": "27a8a072-86b3-5858-9a79-8f59ef45cc1d",
+       "ar": "أَرِيدُوا",
+       "tr": "arīdū",
+       "en": "Intend! [plural]",
+       "ref": "",
+       "eg": "",
+       "study": true
+      }
+     ]
+    },
+    {
+     "id": "9aacf720-3a31-55fd-94e1-94eadcdf8b3f",
+     "heading": "Other forms",
+     "text": "",
+     "items": [
+      {
+       "id": "48d50167-efb0-560c-8100-df5046ead32d",
+       "ar": "يُّرِدۡ / يُرِدِ",
+       "tr": "yurid / yuridi",
+       "en": "He intends",
+       "ref": "",
+       "eg": "وَمَنۡ يُّرِدۡ فِيۡهِ بِاِلۡحَـادٍۢ · الَّذِيۡنَ لَمۡ يُرِدِ اللّٰهُ اَنۡ يُّطَهِّرَ",
+       "study": true
+      },
+      {
+       "id": "11bfdfa7-9b07-55a6-b087-0e8a6bcf1e99",
+       "ar": "يُّرِدۡكَ",
+       "tr": "yuridka",
+       "en": "He intends for you",
+       "ref": "",
+       "eg": "وَاِنۡ يُّرِدۡكَ بِخَيۡرٍ",
+       "study": true
+      },
+      {
+       "id": "838715c5-2167-5dd2-8632-04f8a176f926",
+       "ar": "يُّرَادُ",
+       "tr": "yuraad",
+       "en": "(something) intended",
+       "ref": "",
+       "eg": "اِنَّ هٰذَا لَشَىۡءٌ يُّرَادُ",
+       "study": true
+      },
+      {
+       "id": "c7861505-a06b-57df-8db4-4201f85a23df",
+       "ar": "اَرَادَنِىۡ",
+       "tr": "aradanee",
+       "en": "He intended for me",
+       "ref": "",
+       "eg": "ضُرِّهٖۤ اَوۡ اَرَادَنِىۡ بِرَحۡمَةٍ",
+       "study": true
+      },
+      {
+       "id": "a4903354-8887-5531-beac-5e71421c05af",
+       "ar": "يُّرِدۡنِ",
+       "tr": "yuridni",
+       "en": "He intends for me",
+       "ref": "",
+       "eg": "اٰلِهَةً اِنۡ يُّرِدۡنِ الرَّحۡمٰنُ",
+       "study": true
+      },
+      {
+       "id": "e2af270d-bf70-5b8c-b283-9f96396f944e",
+       "ar": "تُرِدۡنَ",
+       "tr": "turidna",
+       "en": "You(female) desire",
+       "ref": "",
+       "eg": "وَاِنۡ كُنۡتُنَّ تُرِدۡنَ اللّٰهَ",
+       "study": true
+      },
+      {
+       "id": "df694955-92de-50f4-aca1-7b8ab67d2649",
+       "ar": "اَرَدۡنَ",
+       "tr": "aradna",
+       "en": "They (females) desire",
+       "ref": "",
+       "eg": "عَلَى الۡبِغَآءِ اِنۡ اَرَدۡنَ تَحَصُّنًا",
+       "study": true
+      },
+      {
+       "id": "f26aab57-7e52-54a1-8f29-cb674ca495dd",
+       "ar": "يُرِيۡدٰنِ",
+       "tr": "yureedaani",
+       "en": "They (both) intend",
+       "ref": "",
+       "eg": "لَسٰحِرٰنِ يُرِيۡدٰنِ اَنۡ يُّخۡرِجٰكُمۡ",
+       "study": true
+      }
+     ]
+    },
+    {
+     "id": "9ed0c826-9340-5a04-9841-8d78f9ac5746",
+     "heading": "To want to seduce, entice",
+     "text": "Meaning: To attempt to seduce or entice.\nUsage: Describes attempts at persuasion or seduction.\nFrequency: Occurs 8 times in the Qur'an.",
+     "items": [
+      {
+       "id": "d2ac53d8-ff72-5c57-becf-ff2cd43a2048",
+       "ar": "رَاوَدَتۡهُ",
+       "tr": "ravadat,hu",
+       "en": "(she) sought to seduce him",
+       "ref": "",
+       "eg": "وَرَاوَدَتۡهُ الَّتِىۡ هُوَ فِىۡ بَيۡتِهَا",
+       "study": true
+      },
+      {
+       "id": "070c5067-d38e-5951-ac53-1186eb58c49b",
+       "ar": "رَاوَدَتۡنِىۡ",
+       "tr": "ravadat,nee",
+       "en": "(she) sought to secude me",
+       "ref": "",
+       "eg": "قَالَ هِىَ رَاوَدَتۡنِىۡ عَنۡ نَّـفۡسِىۡ",
+       "study": true
+      },
+      {
+       "id": "78148fe8-36b7-5818-9ef8-42eb64a36b8d",
+       "ar": "تُرَاوِدُ",
+       "tr": "turavidu",
+       "en": "(she is) seeking to seduce",
+       "ref": "",
+       "eg": "امۡرَاَتُ الۡعَزِيۡزِ تُرَاوِدُ فَتٰٮهَا",
+       "study": true
+      },
+      {
+       "id": "2b32cba4-07b3-565a-ba12-bdcaec79f360",
+       "ar": "رَاوَدتُّهٗ",
+       "tr": "ravaddtuhoo",
+       "en": "I sought to seduce him",
+       "ref": "",
+       "eg": "وَلَـقَدۡ رَاوَدتُّهٗ عَنۡ نَّـفۡسِهٖ",
+       "study": true
+      },
+      {
+       "id": "b947ea07-5e8f-55c9-be7c-9bb20d91c456",
+       "ar": "رَاوَدتُّنَّ",
+       "tr": "ravaddattunna",
+       "en": "(You all female) sought to seduce",
+       "ref": "",
+       "eg": "خَطۡبُكُنَّ اِذۡ رَاوَدتُّنَّ يُوۡسُفَ",
+       "study": true
+      },
+      {
+       "id": "b908d85f-d97e-5aa0-8998-803ed8e2b2fd",
+       "ar": "سَنُرَاوِدُ",
+       "tr": "sanuraavidu",
+       "en": "We will seduce",
+       "ref": "",
+       "eg": "قَالُوۡا سَنُرَاوِدُ عَنۡهُ اَبَاهُ",
+       "study": true
+      },
+      {
+       "id": "d73482c5-c136-536d-99fb-70c40f90f85b",
+       "ar": "رَاوَدُوۡهُ",
+       "tr": "ravadoohu",
+       "en": "They tried to tempt/demand him",
+       "ref": "",
+       "eg": "وَلَقَدۡ رَاوَدُوۡهُ عَنۡ ضَيۡفِهٖ",
+       "study": true
+      }
+     ]
+    },
+    {
+     "id": "9bdb9dff-49fa-5d87-b35b-7116433f519d",
+     "heading": "Gently, slowly",
+     "text": "Meaning: Gently, slowly, or gradually.\nUsage: Conveys a sense of gentleness or gradualness.\nFrequency: Appears once in the Qur'an.",
+     "items": [
+      {
+       "id": "101546d0-4465-549e-8a67-572d05870091",
+       "ar": "فَمَهِّلِ الۡكٰفِرِيۡنَ اَمۡهِلۡهُمۡ رُوَيۡدًا",
+       "tr": "",
+       "en": "",
+       "ref": "",
+       "eg": "",
+       "study": true
+      }
+     ]
+    }
+   ],
+   "notes": "",
+   "link": "https://web.analyzequran.com/qurandictionary/ر و د",
+   "tags": [],
+   "flag": "سَنُرَاوِدُ عَنْهُ أَبَاهُ (12:61) is Yusuf's brothers saying they'll try to *coax/persuade* their father — not \"seduce\". رَاوَدَ means to keep trying to get something out of someone; seduction is only the context in 12:23–51. Same in 54:37 رَاوَدُوهُ عَن ضَيْفِهِ (they demanded his guests).",
+   "createdAt": 1763420104000,
+   "updatedAt": 1763420104000
+  }
+ ]
+}

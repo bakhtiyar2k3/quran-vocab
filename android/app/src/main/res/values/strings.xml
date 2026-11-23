@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Quran Vocab</string>
+    <string name="title_activity_main">Quran Vocab</string>
+    <string name="package_name">dev.bakhtiyar.quranvocab</string>
+    <string name="custom_url_scheme">dev.bakhtiyar.quranvocab</string>
+</resources>

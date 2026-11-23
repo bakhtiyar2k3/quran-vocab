@@ -1,0 +1,13 @@
+{
+  "appId": "dev.bakhtiyar.quranvocab",
+  "appName": "Quran Vocab",
+  "webDir": "dist",
+  "android": {
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "css"
+    }
+  }
+}
