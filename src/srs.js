@@ -66,11 +66,12 @@ export function retrievability(settings, s, now = new Date()) {
 }
 
 // new | learning | weak | okay | strong
+// "Weak" only means something once a form has been learned and then forgotten.
 export function strengthOf(s) {
   if (!s || s.state === State.New) return 'new';
-  if (s.lapses >= 3 || s.difficulty >= 7.5) return 'weak';
-  if (s.state === State.Relearning) return 'weak';
   if (s.state === State.Learning) return 'learning';
+  if (s.state === State.Relearning) return 'weak';
+  if (s.lapses >= 2 || s.difficulty >= 8) return 'weak';
   if (s.stability >= 21) return 'strong';
   return 'okay';
 }

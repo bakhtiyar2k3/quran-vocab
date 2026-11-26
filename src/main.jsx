@@ -7,10 +7,8 @@ import App from './App';
 
 const el = document.getElementById('root');
 (async () => {
-  // Served by the laptop server? Then the laptop's data folder is the source, so don't seed locally.
-  const desk = isNative ? null : await detectDesk();
-  setDesk(desk);
-  const storage = await openDb({ skipSeed: !!desk });
+  setDesk(isNative ? null : await detectDesk());
+  const storage = await openDb();
   createRoot(el).render(<App storage={storage} />);
 })().catch((e) => {
   console.error(e);

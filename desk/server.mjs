@@ -19,6 +19,7 @@ const HOST = process.env.QV_HOST || '0.0.0.0';
 const DATA = path.resolve(process.env.QV_DATA || path.join(os.homedir(), 'QuranVocabData'));
 const DIST = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'dist');
 const MAX_BODY = 200 * 1024 * 1024;
+const SCHEMA = 3; // roots-only data. Older data folders are moved aside, older apps are refused.
 
 /* ---------------- storage ---------------- */
 
@@ -54,9 +55,26 @@ function makeCode() {
   return Array.from(crypto.randomBytes(8), (b) => A[b % A.length]).join('');
 }
 
+// Data from the old word-based version (schema < 3) is moved into a subfolder, not deleted.
+fs.mkdirSync(DATA, { recursive: true });
+{
+  const prev = readJson(P.state, null);
+  if (prev && (prev.schema || 2) < SCHEMA) {
+    const stash = path.join(DATA, `old-version-${new Date().toISOString().slice(0, 10)}-${Date.now() % 100000}`);
+    fs.mkdirSync(stash, { recursive: true });
+    for (const name of fs.readdirSync(DATA)) {
+      if (name.startsWith('old-version-')) continue;
+      fs.renameSync(path.join(DATA, name), path.join(stash, name));
+    }
+    console.log(`  Old-version data moved to ${stash}`);
+    // keep the pairing code so the phone doesn't need re-pairing
+    if (prev.token) fs.writeFileSync(P.state, JSON.stringify({ token: prev.token, schema: SCHEMA }));
+  }
+}
 fs.mkdirSync(P.entries, { recursive: true });
 fs.mkdirSync(P.conflicts, { recursive: true });
 const state = readJson(P.state, {});
+state.schema = SCHEMA;
 if (!state.token) state.token = makeCode();
 if (!state.seq) state.seq = 0;
 if (!state.createdAt) state.createdAt = Date.now();
@@ -84,7 +102,9 @@ if (fs.existsSync(P.logs)) {
 // Repair: never hand out a seq lower than what's already stored.
 for (const x of [...entries.values(), ...cards.values(), ...logs]) state.seq = Math.max(state.seq, x._seq || 0);
 
-const entryFile = (id) => path.join(P.entries, `${id.replace(/[^A-Za-z0-9_-]/g, '_')}.json`);
+// Root ids are Buckwalter ($bh, *kr…): encode anything that isn't a letter/digit so names never collide.
+const safeName = (id) => id.replace(/[^A-Za-z0-9]/g, (c) => `_${c.charCodeAt(0).toString(16)}`);
+const entryFile = (id) => path.join(P.entries, `${safeName(id)}.json`);
 function storeEntry(e, src) {
   const rec = { ...e, _seq: ++state.seq, _src: src };
   entries.set(rec.id, rec);
@@ -216,7 +236,7 @@ function send(res, code, obj, extra = {}) {
 
 const CORS = {
   'access-control-allow-origin': '*',
-  'access-control-allow-headers': 'content-type, x-qv-token',
+  'access-control-allow-headers': 'content-type, x-qv-token, x-qv-schema',
   'access-control-allow-methods': 'GET, POST, OPTIONS',
 };
 
@@ -296,7 +316,10 @@ const server = http.createServer(async (req, res) => {
 
   try {
     if (url.pathname === '/api/hello' && req.method === 'GET') {
-      return send(res, 200, { app: 'quran-vocab-desk', laptop: os.hostname(), seq: state.seq, ...counts() }, CORS);
+      return send(res, 200, { app: 'quran-vocab-desk', schema: SCHEMA, laptop: os.hostname(), seq: state.seq, ...counts() }, CORS);
+    }
+    if (Number(req.headers['x-qv-schema'] || 0) !== SCHEMA) {
+      return send(res, 409, { error: 'This device has an old version of Quran Vocab. Install the new version before syncing.' }, CORS);
     }
     if (url.pathname === '/api/pull' && req.method === 'GET') {
       const since = Math.max(0, Number(url.searchParams.get('since')) || 0);
@@ -341,7 +364,7 @@ server.listen(PORT, HOST, () => {
   } else console.log('  Phone address:    (no network found — connect to Wi-Fi)');
   console.log(`  Pairing code:     ${fmtCode(state.token)}`);
   console.log(`  Data folder:      ${DATA}`);
-  console.log(`  Stored:           ${c.entries} entries, ${c.cards} cards, ${c.logs} reviews`);
+  console.log(`  Stored:           ${c.entries} roots touched, ${c.cards} cards, ${c.logs} answers`);
   console.log('');
   console.log('  Keep this window open while you use the app. Ctrl+C to stop.');
   console.log('');

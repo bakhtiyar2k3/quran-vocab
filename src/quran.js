@@ -13,7 +13,21 @@ function build(w, lex) {
   const lemmas = lex.lemmas.map(([bw, ar, pos, vf, count, root, gloss, tr, label, words], i) => ({
     i, bw, ar, pos, vf, count, root, gloss, tr, label, words,
   }));
+  // A root's headline meaning: the main meaning of its most frequent forms.
+  for (const r of roots) {
+    const seen = new Set();
+    const parts = [];
+    for (const li of [...r.lemmas].sort((a, b) => lemmas[b].count - lemmas[a].count)) {
+      const g = (lemmas[li].gloss || '').split(';')[0].trim();
+      if (g && !seen.has(g.toLowerCase())) { seen.add(g.toLowerCase()); parts.push(g); }
+      if (parts.length === 3) break;
+    }
+    r.title = parts.join('; ');
+    r.lemmas.sort((a, b) => lemmas[b].count - lemmas[a].count);
+  }
   const byLetters = new Map(roots.map((r) => [key(r.letters), r]));
+  const byBw = new Map(roots.map((r) => [r.bw, r]));
+  const totalWords = w.ar.length;
   const ayahs = w.ayahs; // [sura, ayah, firstWordIndex]
   const ayahIdx = new Map(ayahs.map(([s, a], i) => [`${s}:${a}`, i]));
   const normWords = new Map(); // lazily filled cache of normalised word forms
@@ -29,6 +43,16 @@ function build(w, lex) {
     roots,
     lemmas,
     rootByLetters: (letters) => byLetters.get(key(letters)) || null,
+    rootByBw: (bw) => byBw.get(bw) || null,
+    lemmaOf: (rootBw, lemmaBw) => {
+      const r = byBw.get(rootBw);
+      if (!r) return null;
+      const li = r.lemmas.find((x) => lemmas[x].bw === lemmaBw);
+      return li === undefined ? null : lemmas[li];
+    },
+    totalWords,
+    // Short form of a gloss for buttons: first two meanings.
+    shortGloss: (g) => (g || '').split(';').slice(0, 2).map((x) => x.trim()).filter(Boolean).join('; '),
     rootOfLemma: (li) => roots[lemmas[li].root],
     word: (wi) => ({ ar: w.ar[wi], gloss: w.gloss[wi], tr: w.tr[wi], lemma: w.lemma[wi], ayah: w.ayah[wi] }),
     ref: (wi) => { const [s, a] = ayahs[w.ayah[wi]]; return `${s}:${a}`; },

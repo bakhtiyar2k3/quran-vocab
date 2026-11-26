@@ -56,8 +56,8 @@ export function syncSystemBars(theme) {
 
 // JSON over HTTP to the laptop. On the phone this goes through native HTTP, because the app's own
 // page is https://localhost and a WebView would block plain-http requests to a LAN address.
-export async function httpJson(method, url, token, body, timeoutMs = 15000) {
-  const headers = { 'x-qv-token': token || '' };
+export async function httpJson(method, url, token, body, timeoutMs = 15000, extra = {}) {
+  const headers = { 'x-qv-token': token || '', ...extra };
   if (body !== undefined) headers['content-type'] = 'application/json';
   if (isNative) {
     let r;

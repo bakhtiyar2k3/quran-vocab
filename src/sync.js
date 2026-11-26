@@ -1,19 +1,21 @@
-// Sync with the laptop ("desk") server.
+// Sync with the laptop ("desk") server. Schema 3: roots only.
 //
-// Who owns what: entries (content) can be edited anywhere; the newest edit wins and a clashing
-// older edit is saved on the laptop, never silently lost. Cards keep whichever version was
-// reviewed/changed most recently. Review logs are append-only and merged by their unique id.
-import { db, saveEntry, deleteEntry, seedIfEmpty, deviceId, onOutbox, getSettings } from './db';
+// Root records (studying on/off, notes, your meanings) can be edited on either device; the newest
+// edit wins and a clashing older one is saved on the laptop. Cards keep whichever version changed
+// most recently. Answers (logs) are append-only and merged by their unique id.
+import { db, syncCardsForRoot, deviceId, onOutbox, getSettings } from './db';
+import { loadQuran } from './quran';
 import { httpJson } from './platform';
 
-let desk = null; // { url, token } when this page is served by the laptop server
+export const SCHEMA = 3;
+
+let desk = null;
 export const isDesk = () => !!desk;
 export function setDesk(cfg) {
   desk = cfg;
   if (cfg) document.documentElement.dataset.desk = '1';
 }
 
-// Called before the database opens: is this page running from the laptop server?
 export async function detectDesk() {
   if (typeof location === 'undefined' || !/^https?:$/.test(location.protocol)) return null;
   try {
@@ -45,16 +47,14 @@ async function config() {
   return s.sync?.url && s.sync?.token ? s.sync : null;
 }
 
-export async function syncConfigured() {
-  return !!(await config());
-}
-
 function api(cfg, method, path, body, timeout) {
-  return httpJson(method, `${cfg.url}${path}`, cfg.token, body, timeout);
+  return httpJson(method, `${cfg.url}${path}`, cfg.token, body, timeout, { 'x-qv-schema': String(SCHEMA) });
 }
 
 export async function testConnection(cfg) {
-  return api({ url: normalizeUrl(cfg.url), token: normalizeCode(cfg.token) }, 'GET', '/api/hello', undefined, 6000);
+  const hello = await api({ url: normalizeUrl(cfg.url), token: normalizeCode(cfg.token) }, 'GET', '/api/hello', undefined, 6000);
+  if (hello.schema !== SCHEMA) throw new Error('The laptop is running an old version. Restart it with the new version (Start Quran Vocab.bat).');
+  return hello;
 }
 
 export async function deskInfo() {
@@ -84,16 +84,13 @@ async function doSync({ timeout = 15000 } = {}) {
   if (!cfg) throw new Error('Sync is not set up yet.');
   const dev = await deviceId();
   try {
-    /* ---- push ---- */
     const out = await db.outbox.toArray();
-    const entries = [];
+    const roots = [];
     const cards = [];
     for (const o of out) {
-      if (o.key.startsWith('e:')) {
-        const id = o.key.slice(2);
-        const e = await db.entries.get(id);
-        if (e) entries.push({ id, entry: e, baseSeq: o.baseSeq ?? e._seq ?? 0, seed: !!o.seed });
-        else entries.push({ id, deleted: true, baseSeq: o.baseSeq || 0 });
+      if (o.key.startsWith('r:')) {
+        const r = await db.roots.get(o.key.slice(2));
+        if (r) roots.push({ id: r.id, entry: r, baseSeq: o.baseSeq ?? r._seq ?? 0 });
       } else if (o.key.startsWith('c:')) {
         const c = await db.cards.get(o.key.slice(2));
         if (c) cards.push(c);
@@ -101,14 +98,14 @@ async function doSync({ timeout = 15000 } = {}) {
     }
     const logs = await db.logs.where('synced').equals(0).toArray();
     const pushLogs = logs.map(({ id, synced, ...l }) => l);
-    const batches = Math.max(Math.ceil(entries.length / 400), Math.ceil(cards.length / 2000), Math.ceil(pushLogs.length / 4000), 1);
-    const eB = chunk(entries, Math.ceil(entries.length / batches) || 1);
+    const batches = Math.max(Math.ceil(roots.length / 400), Math.ceil(cards.length / 2000), Math.ceil(pushLogs.length / 4000), 1);
+    const rB = chunk(roots, Math.ceil(roots.length / batches) || 1);
     const cB = chunk(cards, Math.ceil(cards.length / batches) || 1);
     const lB = chunk(pushLogs, Math.ceil(pushLogs.length / batches) || 1);
     let conflicts = 0;
-    if (entries.length || cards.length || pushLogs.length) {
+    if (roots.length || cards.length || pushLogs.length) {
       for (let i = 0; i < batches; i++) {
-        const r = await api(cfg, 'POST', '/api/push', { device: dev, entries: eB[i] || [], cards: cB[i] || [], logs: lB[i] || [] }, timeout);
+        const r = await api(cfg, 'POST', '/api/push', { device: dev, entries: rB[i] || [], cards: cB[i] || [], logs: lB[i] || [] }, timeout);
         conflicts += r.conflicts || 0;
       }
     }
@@ -120,25 +117,21 @@ async function doSync({ timeout = 15000 } = {}) {
       if (logs.length) await db.logs.where('uid').anyOf(logs.map((l) => l.uid)).modify({ synced: 1 });
     });
 
-    /* ---- pull ---- */
     let since = (await db.meta.get('lastSeq'))?.value || 0;
-    const pulled = { entries: 0, cards: 0, logs: 0 };
+    const pulled = { roots: 0, cards: 0, logs: 0 };
     for (let guard = 0; guard < 1000; guard++) {
       const r = await api(cfg, 'GET', `/api/pull?since=${since}&limit=3000`, undefined, Math.max(timeout, 30000));
       await applyPull(r);
-      pulled.entries += r.entries.length;
+      pulled.roots += r.entries.length;
       pulled.cards += r.cards.length;
       pulled.logs += r.logs.length;
       since = r.next;
       await db.meta.put({ key: 'lastSeq', value: since });
       if (!r.more) break;
     }
-
-    // First run on the laptop with an empty data folder: load the starter data and push it.
-    if (desk && (await db.entries.count()) === 0) await seedIfEmpty();
-
-    await setStatus({ ok: true, pushed: { entries: entries.length, cards: cards.length, logs: pushLogs.length }, pulled, conflicts });
-    return { pushed: { entries: entries.length, cards: cards.length, logs: pushLogs.length }, pulled, conflicts };
+    const res = { pushed: { roots: roots.length, cards: cards.length, logs: pushLogs.length }, pulled, conflicts };
+    await setStatus({ ok: true, ...res });
+    return res;
   } catch (e) {
     await setStatus({ ok: false, error: e.message || String(e) });
     throw e;
@@ -148,28 +141,23 @@ async function doSync({ timeout = 15000 } = {}) {
 async function applyPull(r) {
   const pending = new Set((await db.outbox.toArray()).map((o) => o.key));
   if (r.entries.length) {
-    await db.transaction('rw', db.entries, db.cards, db.logs, db.outbox, async () => {
+    const q = await loadQuran();
+    await db.transaction('rw', db.roots, db.cards, async () => {
       for (const e of r.entries) {
-        if (pending.has(`e:${e.id}`)) continue; // changed here mid-sync; next sync settles it
-        if (e._deleted) {
-          if (await db.entries.get(e.id)) await deleteEntry(e.id, { fromSync: true });
-        } else {
-          await saveEntry(e, { fromSync: true });
-        }
+        if (e._deleted || pending.has(`r:${e.id}`)) continue;
+        await db.roots.put(e);
+        await syncCardsForRoot(e, q);
       }
     });
   }
   if (r.cards.length) {
-    await db.transaction('rw', db.cards, db.entries, async () => {
+    await db.transaction('rw', db.cards, async () => {
       for (const c of r.cards) {
         if (pending.has(`c:${c.id}`)) continue;
         const { _seq, ...card } = c;
         const local = await db.cards.get(c.id);
-        if (!local) {
-          if (await db.entries.get(c.entryId)) await db.cards.put(card);
-        } else if ((card.mtime || 0) > (local.mtime || 0)) {
-          await db.cards.put({ ...card, suspended: local.suspended, newOrder: local.newOrder });
-        }
+        if (!local) await db.cards.put(card);
+        else if ((card.mtime || 0) > (local.mtime || 0)) await db.cards.put({ ...card, suspended: local.suspended });
       }
     });
   }
@@ -181,8 +169,6 @@ async function applyPull(r) {
   }
 }
 
-// Background sync: laptop syncs right after every change and every 15 s; the phone syncs on
-// open/resume and a few seconds after changes, backing off when the laptop isn't reachable.
 export function startAutoSync() {
   let timer = null;
   let backoffUntil = 0;
@@ -196,14 +182,9 @@ export function startAutoSync() {
       backoffUntil = Date.now() + 2 * 60000;
     }
   };
-  const kick = (delay) => {
-    clearTimeout(timer);
-    timer = setTimeout(run, delay);
-  };
+  const kick = (delay) => { clearTimeout(timer); timer = setTimeout(run, delay); };
   const off = onOutbox(() => kick(desk ? 800 : 4000));
-  const onVis = () => {
-    if (!document.hidden) { backoffUntil = 0; kick(300); }
-  };
+  const onVis = () => { if (!document.hidden) { backoffUntil = 0; kick(300); } };
   document.addEventListener('visibilitychange', onVis);
   const iv = desk ? setInterval(() => kick(0), 15000) : null;
   kick(300);
@@ -214,3 +195,4 @@ export function startAutoSync() {
     document.removeEventListener('visibilitychange', onVis);
   };
 }
+

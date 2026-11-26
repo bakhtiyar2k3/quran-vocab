@@ -9,7 +9,6 @@ Inputs (not stored in the repo):
 Outputs (public/data/, bundled with the app, read-only):
   words.json     every word of the Qur'an: Arabic, English gloss, transliteration, lemma, ayah index
   lexicon.json   1,652 roots and their lemmas, with counts, frequency rank and every occurrence
-  roots-pack.json  one editable root entry per root (cards switched off), importable from the app
 
 Usage: python3 build_quran_data.py MORPH.txt WBW_DATA.json QURAN_CLOUD_DIST OUT_DIR
 """
@@ -80,7 +79,7 @@ def latin(bw):
         elif c in LAT:
             prev = LAT[c]; out.append(prev)
         i += 1
-    s = ''.join(out)
+    s = re.sub(r'(.)\1\1', r'\1\1', ''.join(out))
     return s.replace('ʾā', 'ā', 1) if s.startswith('ʾā') else s
 
 POS_GROUP = {'V': 'Verbs', 'N': 'Nouns', 'ADJ': 'Adjectives', 'PN': 'Proper nouns'}
@@ -238,54 +237,7 @@ lex_out = {
 }
 json.dump(lex_out, open(os.path.join(OUT, 'lexicon.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 
-# ---------- roots-pack.json: one editable entry per root ----------
-NS = uuid.UUID('9a3c1f52-7e0b-4c8e-a6a1-5b2f0d4e8c71')
-GEN = 1764000000000  # fixed "made at" so re-imports are recognised as the same data
-def snippet(wi, before=3, after=3):
-    a = W_a[wi]
-    start = ayahs[a][2]
-    end = ayahs[a + 1][2] if a + 1 < len(ayahs) else len(W_ar)
-    lo, hi = max(start, wi - before), min(end, wi + after + 1)
-    pre = '… ' if lo > start else ''
-    post = ' …' if hi < end else ''
-    return pre + ' '.join(W_ar[lo:hi]) + post
-
-entries = []
-for ri in order:
-    r = roots[ri]
-    groups = collections.OrderedDict((g, []) for g in ['Verbs', 'Nouns', 'Adjectives', 'Proper nouns'])
-    lem_sorted = sorted(r['lemmas'], key=lambda li: -lemmas[li]['count'])
-    for li in lem_sorted:
-        L = lemmas[li]
-        first = L['words'][0]
-        s, a, _ = ayahs[W_a[first]]
-        groups[POS_GROUP.get(L['pos'], 'Nouns')].append({
-            'id': str(uuid.uuid5(NS, f"lemma|{L['bw']}|{r['bw']}|{L['pos']}")),
-            'ar': ar(clean_lemma(L['bw'])), 'tr': latin(L['bw']), 'en': L['gloss'],
-            'ref': f'{s}:{a}', 'eg': snippet(first), 'study': False,
-            'count': L['count'], 'kind': lemma_label(L), 'lemma': L['bw'],
-        })
-    top = [lemmas[li]['gloss'].split(';')[0] for li in lem_sorted[:3] if lemmas[li]['gloss']]
-    title, seen = [], set()
-    for t in top:
-        if t.lower() not in seen:
-            seen.add(t.lower()); title.append(t)
-    n_forms = len(r['lemmas'])
-    entries.append({
-        'id': str(uuid.uuid5(NS, f"root|{r['bw']}")), 'kind': 'root', 'collection': "Qur'an roots",
-        'root': root_ar(r['bw']), 'title': '; '.join(title), 'myGloss': '',
-        'frequency': f"Appears {r['count']} times · {n_forms} form{'s' if n_forms > 1 else ''} · #{r['rank']} by frequency",
-        'meaning': '', 'usage': '', 'notes': '', 'flag': '', 'tags': [], 'generated': True,
-        'rank': r['rank'], 'corpusRoot': r['bw'],
-        'link': f"https://corpus.quran.com/qurandictionary.jsp?q={r['bw']}",
-        'blocks': [{'id': str(uuid.uuid5(NS, f"block|{r['bw']}|{g}")), 'heading': g, 'text': '', 'items': items}
-                   for g, items in groups.items() if items],
-        'createdAt': GEN + r['rank'], 'updatedAt': GEN,
-    })
-pack = {'app': 'quran-vocab', 'type': 'pack', 'version': 1, 'addOnly': True, 'createdAt': GEN, 'name': "Qur'an root library", 'entries': entries}
-json.dump(pack, open(os.path.join(OUT, 'roots-pack.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-
 tok_rooted = sum(1 for x in W_l if x >= 0)
 print(f'words {len(W_ar)}  ayahs {len(ayahs)}  roots {len(roots)}  lemmas {len(lemmas)}  rooted words {tok_rooted}')
-for f in ['words.json', 'lexicon.json', 'roots-pack.json']:
+for f in ['words.json', 'lexicon.json']:
     print(f, round(os.path.getsize(os.path.join(OUT, f)) / 1e6, 2), 'MB')

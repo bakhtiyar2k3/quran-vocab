@@ -52,10 +52,10 @@ function DeskPanel() {
     return () => { live = false; clearInterval(iv); };
   }, []);
   return (
-    <section className="panel">
+    <section className="box">
       <h3>Laptop data &amp; phone pairing</h3>
       <p className="muted small">This laptop holds the master copy. The phone syncs with it over Wi-Fi.</p>
-      {err && <div className="error">{err}</div>}
+      {err && <div className="err">{err}</div>}
       {info && (
         <>
           <div className="pair">
@@ -63,7 +63,7 @@ function DeskPanel() {
             <div><span className="muted small">Pairing code</span><b className="mono">{info.code}</b></div>
           </div>
           {info.lanUrls.length > 1 && <p className="muted small">Other addresses: {info.lanUrls.slice(1).map((u) => `${u.url}${u.tailscale ? ' (Tailscale)' : ''}`).join(', ')}</p>}
-          <div className="kv"><span>Stored on laptop</span><b>{info.entries} entries · {info.cards} cards · {info.logs} reviews</b></div>
+          <div className="kv"><span>Stored on laptop</span><b>{info.entries} roots · {info.cards} cards · {info.logs} answers</b></div>
           <div className="kv"><span>Data folder</span><b className="mono small wrap">{info.dataDir}</b></div>
         </>
       )}
@@ -91,7 +91,7 @@ function PhonePanel({ settings }) {
       await saveSettings({ sync: c });
       setMsg(`Connected to ${hello.laptop}. Syncing…`);
       const r = await syncNow();
-      setMsg(`Connected to ${hello.laptop}. Sent ${r.pushed.entries} entries / ${r.pushed.logs} reviews, received ${r.pulled.entries} entries.`);
+      setMsg(`Connected to ${hello.laptop}. Sent ${r.pushed.roots} roots / ${r.pushed.logs} answers, received ${r.pulled.roots} roots.`);
     } catch (e) {
       setMsg(e.message || String(e));
     }
@@ -103,7 +103,7 @@ function PhonePanel({ settings }) {
     setMsg('');
     try {
       const r = await syncNow();
-      setMsg(`Done. Sent ${r.pushed.entries} entries, ${r.pushed.cards} cards, ${r.pushed.logs} reviews; received ${r.pulled.entries} entries, ${r.pulled.cards} cards.${r.conflicts ? ` ${r.conflicts} conflict(s) flagged.` : ''}`);
+      setMsg(`Done. Sent ${r.pushed.roots} roots, ${r.pushed.cards} cards, ${r.pushed.logs} answers; received ${r.pulled.roots} roots, ${r.pulled.cards} cards.${r.conflicts ? ` ${r.conflicts} conflict(s) flagged.` : ''}`);
     } catch (e) {
       setMsg(e.message || String(e));
     }
@@ -112,23 +112,23 @@ function PhonePanel({ settings }) {
 
   if (!cfg) {
     return (
-      <section className="panel">
+      <section className="box">
         <h3>Sync with laptop</h3>
         <p className="muted small">On the laptop, start the server and open Settings there: it shows the address and pairing code. Both devices must be on the same Wi-Fi (or on Tailscale).</p>
         <label className="field"><span>Laptop address</span><input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="192.168.1.23:5179" inputMode="url" autoCapitalize="off" autoCorrect="off" /></label>
         <label className="field"><span>Pairing code</span><input value={code} onChange={(e) => setCode(e.target.value)} placeholder="ABCD-EFGH" autoCapitalize="characters" autoCorrect="off" /></label>
-        <button className="btn primary" disabled={busy} onClick={connect}>{busy ? 'Connecting…' : 'Connect & sync'}</button>
+        <button className="btn" disabled={busy} onClick={connect}>{busy ? 'Connecting…' : 'Connect & sync'}</button>
         {msg && <p className="small">{msg}</p>}
       </section>
     );
   }
   return (
-    <section className="panel">
+    <section className="box">
       <h3>Sync with laptop</h3>
       <div className="kv"><span>Laptop</span><b className="mono">{cfg.url.replace(/^http:\/\//, '')}</b></div>
       <div className="kv"><span>Status</span><b className={status && !status.ok ? 'bad-text' : ''}>{statusText(status, pending)}</b></div>
       <div className="row-btns">
-        <button className="btn primary" disabled={busy} onClick={sync}>{busy ? 'Syncing…' : 'Sync now'}</button>
+        <button className="btn" disabled={busy} onClick={sync}>{busy ? 'Syncing…' : 'Sync now'}</button>
         <button className="btn ghost" onClick={() => { if (confirm('Disconnect from the laptop? Your data stays on this phone.')) saveSettings({ sync: null }); }}>Disconnect</button>
       </div>
       {msg && <p className="small">{msg}</p>}

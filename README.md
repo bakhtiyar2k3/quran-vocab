@@ -1,7 +1,10 @@
 # Quran Vocab
 
-Offline flashcard app for Qur'anic Arabic: rare words and frequent roots, with FSRS spaced repetition
-(the scheduler Anki uses). Runs only on the phone. No server, no account.
+Offline app for learning Qur'anic Arabic by root. All 1,642 roots of the Qur'an are listed with how often
+they occur; you switch on the roots you want to study, and every form of that root that actually occurs in
+the Qur'an becomes a flashcard. New forms are learned with multiple choice; once learned they're reviewed by
+recall with FSRS spaced repetition (the scheduler Anki uses). Streak + daily goal. No server or account;
+optional sync with your own laptop.
 
 ## Get the app on the phone
 
@@ -46,8 +49,8 @@ Without: old phone Settings > Export backup; copy the backup `.json` and the APK
 
 ## Qur'an data
 
-`public/data/` holds the read-only Qur'an dataset the app uses for "In the Qur'an" lists, root links and the
-root library (1,642 roots, every form and occurrence, word-by-word glosses, Sahih International).
+`public/data/` holds the read-only Qur'an dataset: 1,642 roots, every form and occurrence, word-by-word
+glosses and Sahih International.
 Rebuild it with `tools/build_quran_data.py` (see its header for the three input files).
 
 Credits: morphology from the Quranic Arabic Corpus (corpus.quran.com, GPL); Uthmani text from Tanzil.net
@@ -62,9 +65,8 @@ npm run build          # web build used by Android
 npm run build:single   # one self-contained HTML file (preview)
 ```
 
-- `src/seed.json` is the starter data (rare words + roots) loaded on first launch.
-- Word packs: a JSON file `{ "app": "quran-vocab", "type": "pack", "entries": [...] }` imported from
-  Settings adds entries without touching progress.
-- `tools/` has the scripts that turned the Notion exports into `seed.json`.
+- `public/data/` is the read-only Qur'an dataset; `tools/build_quran_data.py` rebuilds it.
+- Version 3 (roots only) starts from an empty database. The laptop server moves data from older
+  versions into an `old-version-…` subfolder of the data folder, and refuses to sync with older app versions.
 
 Don't change `appId` or the Capacitor server hostname/scheme: the app's stored data is tied to them.

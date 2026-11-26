@@ -1,26 +1,25 @@
 import { useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { db, saveSettings, restoreBackup, importPack, resetProgress, deleteEverything, memoryOnly } from '../db';
-import { exportBackup } from './Today';
-import { isNative } from '../platform';
-import { Toggle, Icon } from '../ui';
-import SyncPanel from './SyncPanel';
+import { db, saveSettings, makeBackup, restoreBackup, resetProgress, wipeDevice, memoryOnly } from '../db';
+import { saveTextFile } from '../platform';
 import { isDesk } from '../sync';
+import SyncPanel from './SyncPanel';
+import { Toggle } from '../ui';
 
 function Row({ label, hint, children }) {
   return (
     <div className="set-row">
-      <div><div>{label}</div>{hint && <div className="muted small">{hint}</div>}</div>
-      <div className="set-ctl">{children}</div>
+      <div><div className="label">{label}</div>{hint && <div className="muted small">{hint}</div>}</div>
+      <div>{children}</div>
     </div>
   );
 }
 
-function Select({ value, options, onChange }) {
+function Seg({ value, options, onChange }) {
   return (
-    <select value={String(value)} onChange={(e) => onChange(e.target.value)}>
-      {options.map(([v, l]) => <option key={v} value={String(v)}>{l}</option>)}
-    </select>
+    <div className="seg">
+      {options.map(([v, l]) => <button key={v} className={value === v ? 'on' : ''} onClick={() => onChange(v)}>{l}</button>)}
+    </div>
   );
 }
 
@@ -28,14 +27,17 @@ export default function Settings({ settings }) {
   const fileRef = useRef(null);
   const [msg, setMsg] = useState('');
   const counts = useLiveQuery(async () => ({
-    entries: await db.entries.count(), cards: await db.cards.count(), logs: await db.logs.count(),
+    roots: (await db.roots.toArray()).filter((r) => r.studying).length, cards: await db.cards.count(), logs: await db.logs.count(),
   }), [], null);
   const set = (patch) => saveSettings(patch);
+  const synced = isDesk() || !!settings.sync;
 
   const onExport = async () => {
-    setMsg('');
     try {
-      const where = await exportBackup();
+      const d = new Date();
+      const name = `quran-vocab-backup-${d.toISOString().slice(0, 10)}.json`;
+      const where = await saveTextFile(name, JSON.stringify(await makeBackup()));
+      await saveSettings({ lastExport: Date.now() });
       setMsg(`Backup saved to ${where}.`);
     } catch (e) {
       setMsg(`Export failed: ${e.message || e}`);
@@ -46,112 +48,84 @@ export default function Settings({ settings }) {
     const file = ev.target.files?.[0];
     ev.target.value = '';
     if (!file) return;
-    setMsg('');
-    let data;
     try {
-      data = JSON.parse(await file.text());
-    } catch {
-      setMsg('That file is not valid JSON.');
-      return;
-    }
-    if (data?.app !== 'quran-vocab') { setMsg('That file was not made by this app.'); return; }
-    if (data.type === 'backup') {
-      const when = data.exportedAt ? new Date(data.exportedAt).toLocaleString() : 'unknown date';
-      if (!confirm(`Replace EVERYTHING on this device with the backup from ${when}?\n\n${data.entries?.length || 0} entries, ${data.logs?.length || 0} reviews.`)) return;
+      const data = JSON.parse(await file.text());
+      if (data?.app !== 'quran-vocab' || data.type !== 'backup') throw new Error('That isn’t a Quran Vocab backup.');
+      if (!confirm(`Replace everything on this device with the backup from ${new Date(data.exportedAt).toLocaleString()}?`)) return;
       await restoreBackup(data);
       setMsg('Backup restored.');
-      location.hash = '#/';
-    } else if (data.type === 'pack') {
-      const r = await importPack(data);
-      setMsg(`Added ${r.added} new, updated ${r.updated} (your notes kept)${r.skipped ? `, left ${r.skipped} alone (you already have them or edited them more recently)` : ''}.`);
-    } else setMsg('Unknown file type.');
+    } catch (e) {
+      setMsg(e.message || String(e));
+    }
   };
 
   return (
     <div className="page">
-      <header className="page-head"><h1>Settings</h1></header>
-      {msg && <div className="notice-msg">{msg}</div>}
+      <h1>Settings</h1>
+      {msg && <div className="note">{msg}</div>}
+
+      <section className="box">
+        <h3>Learning</h3>
+        <div className="set-row" style={{ flexDirection: 'column', alignItems: 'stretch' }}>
+          <div className="label">Daily goal <span className="muted small">(answers a day — hit it to keep your streak)</span></div>
+          <Seg value={settings.dailyGoal} onChange={(v) => set({ dailyGoal: v })} options={[[10, '10'], [20, '20'], [30, '30'], [50, '50']]} />
+        </div>
+        <div className="set-row" style={{ flexDirection: 'column', alignItems: 'stretch' }}>
+          <div className="label">Lesson length</div>
+          <Seg value={settings.lessonSize} onChange={(v) => set({ lessonSize: v })} options={[[10, '10'], [20, '20'], [30, '30']]} />
+        </div>
+        <Row label="Show the ayah with each word" hint="Turn off to test the bare word.">
+          <Toggle on={settings.showContext} onChange={(on) => set({ showContext: on })} label="Show ayah" />
+        </Row>
+        <Row label="Target recall" hint="Higher means more reviews, fewer forgotten words.">
+          <select value={String(settings.retention)} onChange={(e) => set({ retention: Number(e.target.value) })}>
+            {[[0.85, '85%'], [0.9, '90%'], [0.93, '93%'], [0.95, '95%']].map(([v, l]) => <option key={v} value={String(v)}>{l}</option>)}
+          </select>
+        </Row>
+      </section>
+
+      <section className="box">
+        <h3>Look</h3>
+        <div className="set-row" style={{ flexDirection: 'column', alignItems: 'stretch' }}>
+          <div className="label">Theme</div>
+          <Seg value={settings.theme} onChange={(v) => set({ theme: v })} options={[['system', 'System'], ['light', 'Light'], ['dark', 'Dark']]} />
+        </div>
+        <div className="set-row" style={{ flexDirection: 'column', alignItems: 'stretch' }}>
+          <div className="label">Arabic size</div>
+          <Seg value={settings.arSize} onChange={(v) => set({ arSize: v })} options={[['s', 'S'], ['m', 'M'], ['l', 'L'], ['xl', 'XL']]} />
+        </div>
+      </section>
 
       <SyncPanel settings={settings} />
 
-      <section className="panel">
-        <h3>Study</h3>
-        <Row label="New cards per day" hint="Reviews of old cards are never capped.">
-          <div className="stepper">
-            <button onClick={() => set({ newPerDay: Math.max(0, settings.newPerDay - 5) })}>−</button>
-            <b>{settings.newPerDay}</b>
-            <button onClick={() => set({ newPerDay: Math.min(200, settings.newPerDay + 5) })}>+</button>
-          </div>
-        </Row>
-        <Row label="Target recall" hint="Higher = more reviews, fewer lapses.">
-          <Select value={settings.retention} onChange={(v) => set({ retention: Number(v) })}
-            options={[[0.8, '80%'], [0.85, '85%'], [0.9, '90%'], [0.93, '93%'], [0.95, '95%']]} />
-        </Row>
-        <Row label="Longest gap between reviews">
-          <Select value={settings.maxInterval} onChange={(v) => set({ maxInterval: Number(v) })}
-            options={[[180, '6 months'], [365, '1 year'], [1095, '3 years'], [3650, '10 years']]} />
-        </Row>
-        <Row label="New card order">
-          <Select value={settings.newOrder} onChange={(v) => set({ newOrder: v })}
-            options={[['added', 'In the order added'], ['random', 'Shuffled']]} />
-        </Row>
-        <Row label="Show the ayah on the front" hint="Context helps; turn off to test the bare word.">
-          <Toggle on={settings.showContext} onChange={(on) => set({ showContext: on })} label="Show ayah on front" />
-        </Row>
-      </section>
-
-      <section className="panel">
-        <h3>Look</h3>
-        <Row label="Theme">
-          <Select value={settings.theme} onChange={(v) => set({ theme: v })} options={[['system', 'System'], ['light', 'Light'], ['dark', 'Dark']]} />
-        </Row>
-        <Row label="Arabic text size">
-          <Select value={settings.arSize} onChange={(v) => set({ arSize: v })} options={[['s', 'Small'], ['m', 'Medium'], ['l', 'Large'], ['xl', 'Extra large']]} />
-        </Row>
-      </section>
-
-      <section className="panel">
-        <h3>Backup &amp; moving phones</h3>
+      <section className="box">
+        <h3>Backup file</h3>
         <p className="muted small">
-          Everything lives only on this phone. One backup file holds all your words, notes and review history.
-          Last backup: <b>{settings.lastExport ? new Date(settings.lastExport).toLocaleDateString() : 'never'}</b>.
+          {synced ? 'Your laptop already keeps a full copy. A file is only needed if you want an extra one.' : 'Everything lives only on this device. A backup file is your safety net.'}
+          {' '}Last export: {settings.lastExport ? new Date(settings.lastExport).toLocaleDateString() : 'never'}.
         </p>
         <div className="row-btns">
-          <button className="btn primary" onClick={onExport}>Export backup</button>
-          <button className="btn" onClick={() => fileRef.current?.click()}>Import file</button>
+          <button className="btn ghost" onClick={onExport}>Export</button>
+          <button className="btn ghost" onClick={() => fileRef.current?.click()}>Import</button>
         </div>
-        <input ref={fileRef} type="file" hidden onChange={onFile} accept={isNative ? undefined : '.json,application/json'} />
-        <ol className="steps small">
-          <li>Old phone: <b>Export backup</b>{isNative ? ' (also saved to Documents/QuranVocab)' : ''}.</li>
-          <li>Send the backup file and the app's APK to the new phone (Quick Share, Drive, cable).</li>
-          <li>New phone: install the APK, open the app, <b>Import file</b>, pick the backup.</li>
-        </ol>
-        <p className="muted small">Import also accepts word packs — files of new entries. Those are added without touching your progress.</p>
+        <input ref={fileRef} type="file" hidden onChange={onFile} />
       </section>
 
-      <section className="panel">
-        <h3>Danger zone</h3>
+      <section className="box">
+        <h3>Start over</h3>
         <div className="row-btns">
-          <button className="btn ghost" onClick={async () => { if (confirm('Reset all review progress? Your words and notes stay; every card goes back to New.')) { await resetProgress(); setMsg('Progress reset.'); } }}>Reset progress</button>
-          <button className="btn danger" onClick={async () => {
-            const synced = isDesk() || !!settings.sync;
-            const q = synced
-              ? 'Wipe this device? Synced data is safe on the laptop and comes back on the next sync.'
-              : 'Delete ALL entries, cards and history from this device?';
-            if (confirm(q) && (synced || confirm('Really? Export a backup first if you might want it.'))) { await deleteEverything(); setMsg('This device was wiped.'); }
-          }}>
-            <Icon name="trash" size={16} /> {isDesk() || settings.sync ? 'Wipe this device' : 'Delete everything'}
-          </button>
+          <button className="btn ghost" onClick={async () => { if (confirm('Reset all progress? The roots you picked stay picked; every form goes back to new.')) { await resetProgress(); setMsg('Progress reset.'); } }}>Reset progress</button>
+          <button className="btn red" onClick={async () => {
+            const qn = synced ? 'Wipe this device? Your laptop keeps its copy and the next sync brings it back.' : 'Delete everything on this device? This can’t be undone.';
+            if (confirm(qn)) { await wipeDevice(); setMsg('This device was wiped.'); }
+          }}>Wipe device</button>
         </div>
       </section>
 
-      <p className="muted small about">
-        Quran Vocab 1.0 · {counts ? `${counts.entries} entries · ${counts.cards} cards · ${counts.logs} reviews` : ''}
-        {memoryOnly ? ' · preview mode (not saved)' : ''}
-        <br />Scheduling: FSRS. Offline, no account.
-        <br />Qur’an data: morphology from the <a href="https://corpus.quran.com" target="_blank" rel="noreferrer"><u>Quranic Arabic Corpus</u></a> (GPL);
-        Uthmani text from <a href="https://tanzil.net" target="_blank" rel="noreferrer"><u>Tanzil.net</u></a> (CC BY-ND 3.0);
-        word-by-word glosses from quran.com; translation: Sahih International.
+      <p className="about">
+        Quran Vocab 3 · {counts ? `${counts.roots} roots studying · ${counts.cards} cards · ${counts.logs} answers` : ''}{memoryOnly ? ' · preview (not saved)' : ''}
+        <br />Scheduling: FSRS. Morphology: <a href="https://corpus.quran.com" target="_blank" rel="noreferrer">Quranic Arabic Corpus</a> (GPL).
+        Text: <a href="https://tanzil.net" target="_blank" rel="noreferrer">Tanzil.net</a> (CC BY-ND 3.0). Word meanings: quran.com word-by-word. Translation: Sahih International.
       </p>
     </div>
   );
