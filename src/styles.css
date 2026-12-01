@@ -268,3 +268,7 @@ html[data-desk] .app, html[data-desk] .tabs { max-width: 820px; }
 .bad-text { color: var(--red); }
 
 .lesson-foot .trans { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+.rootnav { display: flex; justify-content: space-between; gap: 10px; margin-top: -8px; }
+.rootnav .btn { letter-spacing: 0; text-transform: none; }
+.rootnav .ar { font-size: 18px; line-height: 1; }

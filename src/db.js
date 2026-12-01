@@ -200,6 +200,19 @@ export async function reviewCard(card, grade, settings, kind = 'recall') {
   return { card: next, logId };
 }
 
+// Practising a card that isn't due yet: count the answer, leave its schedule alone.
+export const isFreePractice = (card, mode) => mode !== 'normal' && card.state === State.Review && card.due > dayEnd(Date.now());
+
+export async function logPractice(card, ok) {
+  const dev = await deviceId();
+  const id = await db.logs.add({
+    uid: `${dev}-${uuid().slice(0, 13)}`, synced: 0, kind: 'free',
+    cardId: card.id, rootId: card.rootId, at: Date.now(), rating: ok ? 3 : 1, state: card.s.state,
+  });
+  poke();
+  return id;
+}
+
 export async function undoReview({ prev, logId }) {
   await db.transaction('rw', db.cards, db.logs, db.outbox, async () => {
     await db.cards.put({ ...prev, mtime: Date.now() });
@@ -218,6 +231,15 @@ export async function buildQueue(settings, mode = 'normal', arg) {
       .sort((a, b) => b[0] - a[0])
       .slice(0, 20)
       .map((x) => x[1]);
+  }
+  if (mode === 'practice') {
+    // Everything you've started, weakest first. Only cards that are due or still being learned
+    // get rescheduled; the rest is practice that leaves the schedule alone.
+    const cards = (await db.cards.toArray()).filter((c) => !c.suspended && c.state !== State.New);
+    return cards
+      .map((c) => [weakness(settings, c.s, new Date(now)), Math.random(), c])
+      .sort((a, b) => b[0] - a[0] || a[1] - b[1])
+      .map((x) => x[2]);
   }
   if (mode === 'root') {
     const cards = await db.cards.where('rootId').equals(arg).toArray();

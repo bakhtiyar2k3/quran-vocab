@@ -59,6 +59,13 @@ export default function Root({ bw }) {
         <span className="t">Root #{r.rank}</span>
         <span style={{ width: 44 }} />
       </div>
+      <div className="rootnav">
+        {[q.rootByRank(r.rank - 1), q.rootByRank(r.rank + 1)].map((x, i) => (x ? (
+          <button key={i} className="btn ghost sm" onClick={() => location.replace(`#/root/${encodeURIComponent(x.bw)}`)}>
+            {i === 0 && <Icon name="back" size={16} />}#{x.rank} <Ar>{x.letters.replace(/ /g, '')}</Ar>{i === 1 && <Icon name="chevron" size={16} />}
+          </button>
+        ) : <span key={i} />))}
+      </div>
 
       <section className="rhead">
         <Ar as="div" className="big root-letters">{r.letters}</Ar>

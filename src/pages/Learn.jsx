@@ -70,6 +70,7 @@ export default function Learn({ settings }) {
         ) : st.studyingRoots ? (
           <>
             <div className="hero-sub">All caught up.{st.nextDue ? ` Next review ${when(st.nextDue)}.` : ''}</div>
+            {st.forms - st.fresh > 0 && <button className="btn big wide blue" onClick={() => go('/lesson/practice')}>Practice anyway</button>}
             <button className="btn ghost wide" onClick={() => go('/roots')}>Pick more roots</button>
           </>
         ) : (
@@ -80,6 +81,16 @@ export default function Learn({ settings }) {
           </>
         )}
       </section>
+
+      {work > 0 && st.forms - st.fresh > 0 && (
+        <section className="box" style={{ flexDirection: 'row', alignItems: 'center' }}>
+          <div style={{ flex: 1 }}>
+            <h3>Practice everything</h3>
+            <p className="muted small">Revise all your started words, weakest first. Words that aren’t due keep their schedule.</p>
+          </div>
+          <button className="btn blue sm" onClick={() => go('/lesson/practice')}>Practice</button>
+        </section>
+      )}
 
       {st.weakCount > 0 && (
         <section className="box" style={{ flexDirection: 'row', alignItems: 'center' }}>

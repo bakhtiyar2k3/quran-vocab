@@ -21,7 +21,11 @@ export default function Roots({ settings }) {
   const cards = useLiveQuery(() => db.cards.toArray(), [], null);
   const [query, setQuery] = useSessionState('qv-roots-q', '');
   const [filter, setFilter] = useSessionState('qv-roots-f', 'all');
-  const [limit, setLimit] = useState(60);
+  // Where you were in the list, so coming back from a root lands you in the same spot.
+  const saved = useRef((() => { try { return JSON.parse(sessionStorage.getItem('qv-roots-pos') || 'null'); } catch { return null; } })());
+  const [limit, setLimit] = useState(saved.current?.limit || 60);
+  const restored = useRef(false);
+  const firstFilter = useRef(true);
   const sentinel = useRef(null);
   const toast = useToast();
   const sort = settings.rootSort;
@@ -31,7 +35,21 @@ export default function Roots({ settings }) {
     hay: `${flat(r.letters)} ${r.lemmas.map((li) => flat(q.lemmas[li].ar)).join(' ')} ${r.title.toLowerCase()} ${r.lemmas.map((li) => q.lemmas[li].gloss.toLowerCase()).join(' ')}`,
   })) : []), [q]);
 
-  useEffect(() => { setLimit(60); }, [query, filter, sort]);
+  useEffect(() => {
+    if (firstFilter.current) { firstFilter.current = false; return; }
+    setLimit(60);
+    try { sessionStorage.removeItem('qv-roots-pos'); } catch { /* fine */ }
+  }, [query, filter, sort]);
+  useEffect(() => {
+    if (restored.current || !q || !states || !cards) return;
+    restored.current = true;
+    const y = saved.current?.y;
+    if (y) requestAnimationFrame(() => requestAnimationFrame(() => window.scrollTo(0, y)));
+  }, [q, states, cards]);
+  const open = (bw) => {
+    try { sessionStorage.setItem('qv-roots-pos', JSON.stringify({ y: window.scrollY, limit })); } catch { /* fine */ }
+    go(`/root/${encodeURIComponent(bw)}`);
+  };
   useEffect(() => {
     const el = sentinel.current;
     if (!el) return undefined;
@@ -50,7 +68,9 @@ export default function Roots({ settings }) {
   const nflat = flat(nq);
   const nlow = nq.toLowerCase();
   let list = index;
-  if (nq) list = list.filter((x) => (nflat && x.hay.includes(nflat)) || x.hay.includes(nlow));
+  const rankQ = nq.match(/^#?\s*(\d+)$/);
+  if (rankQ) list = list.filter((x) => x.r.rank === Number(rankQ[1]));
+  else if (nq) list = list.filter((x) => (nflat && x.hay.includes(nflat)) || x.hay.includes(nlow));
   if (filter === 'studying') list = list.filter((x) => st.get(x.r.bw)?.studying);
   if (filter === 'new') list = list.filter((x) => !st.get(x.r.bw)?.startedAt);
   list = [...list].sort((a, b) => (sort === 'freq-asc' ? a.r.count - b.r.count || b.r.rank - a.r.rank : a.r.rank - b.r.rank));
@@ -80,7 +100,7 @@ export default function Roots({ settings }) {
       <div className="sticky">
         <div className="search">
           <Icon name="search" size={18} />
-          <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search Arabic or English" dir="auto" />
+          <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search Arabic, English or #rank" dir="auto" />
           {query && <button className="icon-btn" style={{ width: 32, height: 32 }} onClick={() => setQuery('')} aria-label="Clear"><Icon name="close" size={16} /></button>}
         </div>
         <div className="seg">
@@ -94,7 +114,7 @@ export default function Roots({ settings }) {
           const s = st.get(r.bw);
           const on = !!s?.studying;
           return (
-            <div key={r.bw} className={`rrow ${on ? 'studying' : ''}`} onClick={() => go(`/root/${encodeURIComponent(r.bw)}`)}>
+            <div key={r.bw} className={`rrow ${on ? 'studying' : ''}`} onClick={() => open(r.bw)}>
               <div className="rbadge"><Ar className="root-letters">{r.letters}</Ar></div>
               <div className="rmain">
                 <div className="rtitle">{s?.myTitle || r.title || '—'}</div>

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { db, buildQueue, reviewCard, undoReview, homeStats } from '../db';
+import { db, buildQueue, reviewCard, undoReview, homeStats, isFreePractice, logPractice } from '../db';
 import { previewIntervals, fmtInterval, Rating, State } from '../srs';
 import { useQuran, Snippet } from './Occurrences';
 import { Ar, Icon, Loading, ProgressRing, go } from '../ui';
@@ -76,7 +76,7 @@ export default function Lesson({ settings, mode = 'normal', arg }) {
   const [praise, setPraise] = useState(PRAISE[0]);
   const stats = useLiveQuery(() => homeStats(settings), [settings]);
 
-  const limit = mode === 'normal' ? settings.lessonSize : Infinity;
+  const limit = mode === 'normal' || mode === 'practice' ? settings.lessonSize : Infinity;
 
   useEffect(() => {
     buildQueue(settings, mode, arg).then(setQueue);
@@ -90,6 +90,7 @@ export default function Lesson({ settings, mode = 'normal', arg }) {
   const cur = queue?.[0];
   const L = q && cur ? q.lemmaOf(cur.rootId, cur.lemma) : null;
   const isMC = !!cur && cur.state !== State.Review;
+  const free = !!cur && isFreePractice(cur, mode);
   const wi = L ? L.words[(hash(cur.id) + (cur.s.reps || 0)) % L.words.length] : null;
 
   // New card on screen: reset the exercise.
@@ -154,9 +155,28 @@ export default function Lesson({ settings, mode = 'normal', arg }) {
     if (graded) finish(graded, g >= Rating.Good);
   };
 
+  // Practice on a card that isn't due: no rescheduling. Missed ones come back later in the session.
+  const practice = async (ok) => {
+    if (!cur || busy) return;
+    setBusy(true);
+    try {
+      const logId = await logPractice(cur, ok);
+      setUndo({ prev: cur, logId, queue, later, count, right, free: true });
+      const n = count + 1;
+      setCount(n);
+      if (ok) setRight((x) => x + 1);
+      const rest = queue.slice(1);
+      advance(ok ? rest : [...rest, cur], later);
+      if (n >= limit) setPhase('done');
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const doUndo = async () => {
     if (!undo) return;
-    await undoReview(undo);
+    if (undo.free) await db.logs.delete(undo.logId);
+    else await undoReview(undo);
     setQueue(undo.queue);
     setLater(undo.later);
     setCount(undo.count);
@@ -180,7 +200,8 @@ export default function Lesson({ settings, mode = 'normal', arg }) {
       else if (phase === 'ask' && isMC && e.key === 'Enter') check();
       else if (phase === 'feedback' && e.key === 'Enter') cont();
       else if (phase === 'ask' && !isMC && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); setPhase('reveal'); }
-      else if (phase === 'reveal' && ['1', '2', '3', '4'].includes(e.key)) recall(Number(e.key));
+      else if (phase === 'reveal' && free && ['1', '2'].includes(e.key)) practice(e.key === '2');
+      else if (phase === 'reveal' && !free && ['1', '2', '3', '4'].includes(e.key)) recall(Number(e.key));
     };
     window.addEventListener('keydown', k);
     return () => window.removeEventListener('keydown', k);
@@ -236,7 +257,7 @@ export default function Lesson({ settings, mode = 'normal', arg }) {
   const meaning = meaningOf(cur.rootId, L);
   const ayahIdx = q.word(wi).ayah;
   const long = L.ar.replace(/[ً-ٰٟۖ-ۭ]/g, '').length > 9;
-  const ivl = !isMC ? previewIntervals(settings, cur.s) : null;
+  const ivl = !isMC && !free ? previewIntervals(settings, cur.s) : null;
 
   return (
     <div className="lesson">
@@ -244,6 +265,7 @@ export default function Lesson({ settings, mode = 'normal', arg }) {
       <div className="lesson-body">
         <div className="prompt">{isMC ? (cur.state === State.New ? 'New word! What does it mean?' : 'What does this mean?') : 'Do you remember this?'}</div>
         <div className="qcard">
+          {free && <span className="pill blue">Practice · doesn’t change its schedule</span>}
           <Ar as="div" className={`qword ${long ? 'long' : ''}`}>{L.ar}</Ar>
           {settings.showContext && <Snippet q={q} wi={wi} />}
           <div className="qmeta">{q.ref(wi)}</div>
@@ -290,7 +312,15 @@ export default function Lesson({ settings, mode = 'normal', arg }) {
           <button className="btn wide big blue" onClick={() => setPhase('reveal')}>Show meaning</button>
         </div>
       )}
-      {!isMC && phase === 'reveal' && (
+      {!isMC && phase === 'reveal' && free && (
+        <div className="lesson-foot">
+          <div className="grades" style={{ gridTemplateColumns: '1fr 1fr' }}>
+            <button className="btn red" disabled={busy} onClick={() => practice(false)}>Didn’t know</button>
+            <button className="btn" disabled={busy} onClick={() => practice(true)}>Knew it</button>
+          </div>
+        </div>
+      )}
+      {!isMC && phase === 'reveal' && !free && (
         <div className="lesson-foot">
           <div className="grades">
             {[[Rating.Again, 'Again', 'red'], [Rating.Hard, 'Hard', 'orange'], [Rating.Good, 'Good', ''], [Rating.Easy, 'Easy', 'blue']].map(([g, label, c]) => (

@@ -27,6 +27,7 @@ function build(w, lex) {
   }
   const byLetters = new Map(roots.map((r) => [key(r.letters), r]));
   const byBw = new Map(roots.map((r) => [r.bw, r]));
+  const byRank = new Map(roots.map((r) => [r.rank, r]));
   const totalWords = w.ar.length;
   const ayahs = w.ayahs; // [sura, ayah, firstWordIndex]
   const ayahIdx = new Map(ayahs.map(([s, a], i) => [`${s}:${a}`, i]));
@@ -44,6 +45,7 @@ function build(w, lex) {
     lemmas,
     rootByLetters: (letters) => byLetters.get(key(letters)) || null,
     rootByBw: (bw) => byBw.get(bw) || null,
+    rootByRank: (n) => byRank.get(n) || null,
     lemmaOf: (rootBw, lemmaBw) => {
       const r = byBw.get(rootBw);
       if (!r) return null;
