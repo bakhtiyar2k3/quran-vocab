@@ -128,6 +128,10 @@ function conflictNote(kept, lost, file) {
   let note = 'This entry was edited on two devices before they synced. The newer edit was kept; '
     + `the other version is saved on the laptop in conflicts/${file}.`;
   if ((lost.notes || '') && lost.notes !== kept.notes) note += `\nNotes from the other version:\n${lost.notes}`;
+  const keptGroups = new Map((kept.groups || []).map((g) => [g.id, g]));
+  for (const g of lost.groups || []) {
+    if ((g.notes || '') && g.notes !== keptGroups.get(g.id)?.notes) note += `\nNotes of group “${g.title}” from the other version:\n${g.notes}`;
+  }
   return kept.flag ? `${kept.flag}\n\n${note}` : note;
 }
 

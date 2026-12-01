@@ -119,7 +119,20 @@ export async function getRoot(id) {
   return (await db.roots.get(id)) || blankRoot(id);
 }
 
-// Make sure every Qur'anic form of a studied root has a card; pause cards of paused roots/forms.
+// Meaning groups (big roots): state.groups = [{ id, title, notes, on }] in display order, and
+// state.forms[lemma].group = group id. A form whose group is switched off isn't studied.
+export function groupOf(state, lemma) {
+  const gid = state?.forms?.[lemma]?.group;
+  return gid ? (state.groups || []).find((g) => g.id === gid) || null : null;
+}
+
+export function formActive(state, lemma) {
+  if (!state?.studying || state.forms?.[lemma]?.off) return false;
+  const g = groupOf(state, lemma);
+  return !g || g.on !== false;
+}
+
+// Make sure every Qur'anic form of a studied root has a card; pause cards of paused roots/forms/groups.
 // Needs the Qur'an data, so callers load it *before* opening a transaction.
 export async function syncCardsForRoot(state, q) {
   const r = q.rootByBw(state.id);
@@ -130,7 +143,7 @@ export async function syncCardsForRoot(state, q) {
   r.lemmas.forEach((li, i) => {
     const L = q.lemmas[li];
     const id = `${state.id}|${L.bw}`;
-    const active = !!state.studying && !state.forms?.[L.bw]?.off;
+    const active = formActive(state, L.bw);
     const c = byId.get(id);
     if (!c) {
       if (!active) return;
@@ -180,6 +193,75 @@ export const setFormMeaning = (id, lemma, text) => updateRoot(id, (r) => {
 
 export const setRootText = (id, patch) => updateRoot(id, (r) => ({ ...r, ...patch }));
 
+/* ---------------- meaning groups ---------------- */
+
+const newGroupId = () => uuid().replace(/-/g, '').slice(0, 8);
+const editGroup = (id, gid, fn) => updateRoot(id, (r) => {
+  r.groups = (r.groups || []).map((g) => (g.id === gid ? fn({ ...g }) : g));
+  return r;
+});
+
+export const setGroupOn = (id, gid, on) => editGroup(id, gid, (g) => ({ ...g, on }));
+export const setGroupText = (id, gid, patch) => editGroup(id, gid, (g) => ({ ...g, ...patch }));
+
+export async function addGroup(id, title = 'New group') {
+  const gid = newGroupId();
+  await updateRoot(id, (r) => {
+    r.groups = [...(r.groups || []), { id: gid, title, notes: '', on: true }];
+    return r;
+  });
+  return gid;
+}
+
+export const moveGroup = (id, gid, dir) => updateRoot(id, (r) => {
+  const gs = [...(r.groups || [])];
+  const i = gs.findIndex((g) => g.id === gid);
+  const j = i + dir;
+  if (i < 0 || j < 0 || j >= gs.length) return r;
+  [gs[i], gs[j]] = [gs[j], gs[i]];
+  r.groups = gs;
+  return r;
+});
+
+// Its forms become ungrouped; its notes are kept at the end of the root's notes, never thrown away.
+export const deleteGroup = (id, gid) => updateRoot(id, (r) => {
+  const g = (r.groups || []).find((x) => x.id === gid);
+  if (!g) return r;
+  r.groups = r.groups.filter((x) => x.id !== gid);
+  for (const k of Object.keys(r.forms || {})) if (r.forms[k].group === gid) { const { group, ...rest } = r.forms[k]; r.forms[k] = rest; }
+  if ((g.notes || '').trim()) r.notes = `${(r.notes || '').trim()}\n\n[From deleted group “${g.title}”]\n${g.notes.trim()}`.trim();
+  return r;
+});
+
+export const setFormGroup = (id, lemma, gid) => updateRoot(id, (r) => {
+  r.forms = r.forms || {};
+  const { group, ...rest } = r.forms[lemma] || {};
+  r.forms[lemma] = gid ? { ...rest, group: gid } : rest;
+  return r;
+});
+
+// Replace a root's groups with a pasted plan (see groups.js). Groups whose title matches an
+// existing one keep their id and on/off switch; otherwise only the first group starts switched on.
+export const applyGroups = (id, plan) => updateRoot(id, (r) => {
+  const old = new Map((r.groups || []).map((g) => [g.title.trim().toLowerCase(), g]));
+  const hadGroups = old.size > 0;
+  const groups = plan.groups.map((p, i) => {
+    const prev = old.get(p.title.trim().toLowerCase());
+    return { id: prev?.id || newGroupId(), title: p.title, notes: p.notes || prev?.notes || '', on: prev ? prev.on !== false : !hadGroups && i === 0 };
+  });
+  r.groups = groups;
+  r.forms = r.forms || {};
+  for (const k of Object.keys(r.forms)) { const { group, ...rest } = r.forms[k]; r.forms[k] = rest; }
+  plan.groups.forEach((p, i) => p.lemmas.forEach((bw) => { r.forms[bw] = { ...(r.forms[bw] || {}), group: groups[i].id }; }));
+  if (plan.overview.trim()) r.notes = plan.overview.trim();
+  // Groups left out of the paste go away, but their notes are kept at the end of the root's notes.
+  const kept = new Set(groups.map((g) => g.id));
+  for (const g of old.values()) {
+    if (!kept.has(g.id) && (g.notes || '').trim()) r.notes = `${(r.notes || '').trim()}\n\n[From removed group “${g.title}”]\n${g.notes.trim()}`.trim();
+  }
+  return r;
+});
+
 /* ---------------- reviewing ---------------- */
 
 export async function reviewCard(card, grade, settings, kind = 'recall') {
@@ -222,7 +304,7 @@ export async function undoReview({ prev, logId }) {
 }
 
 // Cards for a lesson. No daily cap on new forms: what you pick to study is the limit.
-export async function buildQueue(settings, mode = 'normal', arg) {
+export async function buildQueue(settings, mode = 'normal', arg, arg2) {
   const now = Date.now();
   if (mode === 'weak') {
     const cards = (await db.cards.toArray()).filter((c) => !c.suspended && c.state !== State.New);
@@ -244,6 +326,11 @@ export async function buildQueue(settings, mode = 'normal', arg) {
   if (mode === 'root') {
     const cards = await db.cards.where('rootId').equals(arg).toArray();
     return cards.filter((c) => !c.suspended).sort((a, b) => a.order - b.order);
+  }
+  if (mode === 'group') {
+    const st = await db.roots.get(arg);
+    const cards = await db.cards.where('rootId').equals(arg).toArray();
+    return cards.filter((c) => !c.suspended && st?.forms?.[c.lemma]?.group === arg2).sort((a, b) => a.order - b.order);
   }
   const end = dayEnd(now);
   const all = (await db.cards.toArray()).filter((c) => !c.suspended);

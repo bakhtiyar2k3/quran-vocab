@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { db, buildQueue, reviewCard, undoReview, homeStats, isFreePractice, logPractice } from '../db';
+import { db, buildQueue, reviewCard, undoReview, homeStats, isFreePractice, logPractice, groupOf } from '../db';
 import { previewIntervals, fmtInterval, Rating, State } from '../srs';
 import { useQuran, Snippet } from './Occurrences';
+import { NotesView } from './Root';
 import { Ar, Icon, Loading, ProgressRing, go } from '../ui';
 
 const LEARN_AHEAD = 20 * 60000;
@@ -59,7 +60,24 @@ function makeOptions(q, card, L, meaningOf, studyingIds) {
   return shuffle([{ text: right, right: true }, ...picks.slice(0, 3).map((text) => ({ text, right: false }))]);
 }
 
-export default function Lesson({ settings, mode = 'normal', arg }) {
+// Which meaning group the word belongs to, with that group's notes one tap away.
+function GroupLine({ group }) {
+  const [open, setOpen] = useState(false);
+  if (!group) return null;
+  const notes = (group.notes || '').trim();
+  return (
+    <div className="gline">
+      <div className="gline-top">
+        <span className="pill blue">Group</span>
+        <span>{group.title}</span>
+        {notes && <button className="link" onClick={() => setOpen(!open)}>{open ? 'Hide notes' : 'Group notes'}</button>}
+      </div>
+      {open && notes && <NotesView value={notes} />}
+    </div>
+  );
+}
+
+export default function Lesson({ settings, mode = 'normal', arg, arg2 }) {
   const { q } = useQuran();
   const rootStates = useLiveQuery(() => db.roots.toArray(), [], null);
   const [queue, setQueue] = useState(null);
@@ -79,9 +97,9 @@ export default function Lesson({ settings, mode = 'normal', arg }) {
   const limit = mode === 'normal' || mode === 'practice' ? settings.lessonSize : Infinity;
 
   useEffect(() => {
-    buildQueue(settings, mode, arg).then(setQueue);
+    buildQueue(settings, mode, arg, arg2).then(setQueue);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mode, arg]);
+  }, [mode, arg, arg2]);
 
   const states = useMemo(() => new Map((rootStates || []).map((s) => [s.id, s])), [rootStates]);
   const meaningOf = useCallback((rootBw, M) => states.get(rootBw)?.forms?.[M.bw]?.myMeaning || M.gloss, [states]);
@@ -258,6 +276,7 @@ export default function Lesson({ settings, mode = 'normal', arg }) {
   const ayahIdx = q.word(wi).ayah;
   const long = L.ar.replace(/[ً-ٰٟۖ-ۭ]/g, '').length > 9;
   const ivl = !isMC && !free ? previewIntervals(settings, cur.s) : null;
+  const group = groupOf(states.get(cur.rootId), cur.lemma);
 
   return (
     <div className="lesson">
@@ -274,6 +293,7 @@ export default function Lesson({ settings, mode = 'normal', arg }) {
               <div className="mean" dir="auto">{meaning}</div>
               <div className="qmeta">{L.tr} · {L.label} · root <Ar>{r.letters.replace(/ /g, '')}</Ar></div>
               <p className="trans">{q.sahih(ayahIdx)}</p>
+              <GroupLine key={cur.id} group={group} />
             </div>
           )}
         </div>
@@ -304,6 +324,7 @@ export default function Lesson({ settings, mode = 'normal', arg }) {
             <span className="muted">{L.tr} · {L.label} · root <Ar>{r.letters.replace(/ /g, '')}</Ar></span>
           </div>
           <p className="trans">{q.sahih(ayahIdx)}</p>
+          <GroupLine key={cur.id} group={group} />
           <button className={`btn wide big ${result.ok ? '' : 'red'}`} onClick={cont}>Continue</button>
         </div>
       )}

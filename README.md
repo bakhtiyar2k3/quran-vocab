@@ -6,6 +6,26 @@ the Qur'an becomes a flashcard. New forms are learned with multiple choice; once
 recall with FSRS spaced repetition (the scheduler Anki uses). Streak + daily goal. No server or account;
 optional sync with your own laptop.
 
+## Meaning groups (big roots)
+
+A root with many forms can be split into meaning groups, each with its own notes box and on/off switch.
+Forms in a group that's off aren't studied (progress is kept). On the root page: **Paste groups** takes a
+block like this (text before the first `##` becomes the root's overview notes):
+
+```
+## A. Behind / left behind
+forms: خَلْف (khalf), خِلَٰف (khilāf), #7
+Notes for this group…
+
+## B. Comes after / takes the place
+forms: …
+```
+
+Forms can be written in Arabic, transliteration, both, or as `#n` (the n-th form on the root page).
+On first paste only the first group is switched on. **Edit groups** lets you rename, reorder or delete
+groups and move single forms. In lessons, the answer sheet shows the word's group, with its notes one
+tap away, and each group has a **Practice this group** button.
+
 ## Get the app on the phone
 
 1. Every push to `main` builds a signed APK in GitHub Actions and attaches it to a new **Release**.
