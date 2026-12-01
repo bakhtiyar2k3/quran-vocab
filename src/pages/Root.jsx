@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db, blankRoot, setStudying, setFormOff, setFormMeaning, setRootText } from '../db';
 import { strengthOf, STRENGTH_LABEL, State, fmtInterval } from '../srs';
@@ -28,6 +28,44 @@ function InlineEdit({ value, placeholder, onSave, className }) {
   );
 }
 
+// Notes are read far more than written (on the phone), so show them as plain text that takes
+// the space it needs; tap Edit for a box that grows with what you type.
+function NotesBox({ value, onSave }) {
+  const [editing, setEditing] = useState(false);
+  const [v, setV] = useState(value || '');
+  const ta = useRef(null);
+  useEffect(() => { if (!editing) setV(value || ''); }, [value, editing]);
+  useLayoutEffect(() => {
+    const el = ta.current;
+    if (el) { el.style.height = 'auto'; el.style.height = `${el.scrollHeight + 4}px`; }
+  }, [v, editing]);
+  const done = () => { setEditing(false); if (v !== (value || '')) onSave(v); };
+
+  if (editing) {
+    return (
+      <>
+        <textarea ref={ta} className="notes" autoFocus value={v} dir="ltr" placeholder="Anything that helps you remember this root…"
+          onChange={(e) => setV(e.target.value)} onBlur={done} />
+        <button className="btn sm" onMouseDown={(e) => e.preventDefault()} onClick={done}>Done</button>
+      </>
+    );
+  }
+  if (!value) {
+    return <button className="link" style={{ alignSelf: 'flex-start' }} onClick={() => setEditing(true)}>+ Add notes</button>;
+  }
+  return (
+    <>
+      <div className="notes-view" onDoubleClick={() => setEditing(true)}>
+        {value.split('\n').map((line, i) => (line.trim()
+          // English lines with Arabic inside read left-to-right; pure Arabic lines right-to-left.
+          ? <p key={i} dir={/[A-Za-z]/.test(line) ? 'ltr' : 'rtl'}>{line}</p>
+          : <div key={i} className="gap" />))}
+      </div>
+      <button className="link" style={{ alignSelf: 'flex-start' }} onClick={() => setEditing(true)}><Icon name="pencil" size={14} /> Edit notes</button>
+    </>
+  );
+}
+
 function CardPill({ card }) {
   if (!card) return null;
   if (card.state === State.New) return <span className="pill">New</span>;
@@ -40,7 +78,6 @@ export default function Root({ bw }) {
   const { q, err } = useQuran();
   const stored = useLiveQuery(async () => (await db.roots.get(bw)) ?? null, [bw], 'loading');
   const cards = useLiveQuery(() => db.cards.where('rootId').equals(bw).toArray(), [bw], []);
-  const [notes, setNotes] = useState(null);
   const toast = useToast();
 
   if (err) return <div className="page"><p className="err">{err}</p></div>;
@@ -50,7 +87,6 @@ export default function Root({ bw }) {
   const s = stored || blankRoot(bw);
   const cmap = new Map(cards.map((c) => [c.lemma, c]));
   const letters = `\u2068${r.letters.replace(/ /g, '')}\u2069`;
-  const noteVal = notes ?? s.notes ?? '';
 
   return (
     <div className="page">
@@ -118,9 +154,7 @@ export default function Root({ bw }) {
 
       <section className="box">
         <h3>My notes</h3>
-        <textarea className="notes" value={noteVal} placeholder="Anything that helps you remember this root…" dir="auto"
-          onChange={(e) => setNotes(e.target.value)}
-          onBlur={() => { if (notes !== null && notes !== (s.notes || '')) setRootText(bw, { notes }); }} />
+        <NotesBox value={s.notes || ''} onSave={(notes) => setRootText(bw, { notes })} />
       </section>
 
       <a className="btn ghost wide" href={corpusLink(bw)} target="_blank" rel="noreferrer"><Icon name="link" size={16} /> corpus.quran.com</a>
