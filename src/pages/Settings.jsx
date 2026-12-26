@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { db, saveSettings, makeBackup, restoreBackup, resetProgress, wipeDevice, memoryOnly } from '../db';
+import { db, saveSettings, makeBackup, restoreBackup, importRootsFile, resetProgress, wipeDevice, memoryOnly } from '../db';
 import { saveTextFile } from '../platform';
 import { isDesk } from '../sync';
 import SyncPanel from './SyncPanel';
@@ -25,6 +25,7 @@ function Seg({ value, options, onChange }) {
 
 export default function Settings({ settings }) {
   const fileRef = useRef(null);
+  const rootsRef = useRef(null);
   const [msg, setMsg] = useState('');
   const counts = useLiveQuery(async () => ({
     roots: (await db.roots.toArray()).filter((r) => r.studying).length, cards: await db.cards.count(), logs: await db.logs.count(),
@@ -54,6 +55,27 @@ export default function Settings({ settings }) {
       if (!confirm(`Replace everything on this device with the backup from ${new Date(data.exportedAt).toLocaleString()}?`)) return;
       await restoreBackup(data);
       setMsg('Backup restored.');
+    } catch (e) {
+      setMsg(e.message || String(e));
+    }
+  };
+
+  const onRootsFile = async (ev) => {
+    const file = ev.target.files?.[0];
+    ev.target.value = '';
+    if (!file) return;
+    try {
+      const data = JSON.parse(await file.text());
+      if (data?.app !== 'quran-vocab' || data.type !== 'roots') throw new Error('That isn’t a Quran Vocab roots file.');
+      const n = (data.roots || []).length;
+      if (!confirm(`Add ${n} root${n === 1 ? '' : 's'} with their notes? Nothing you already wrote is changed.`)) return;
+      const r = await importRootsFile(data);
+      const parts = [];
+      if (r.added.length) parts.push(`Added ${r.added.length}: ${r.added.join(', ')}.`);
+      if (r.filled.length) parts.push(`Already had ${r.filled.length}, filled in what was empty: ${r.filled.join(', ')}.`);
+      if (r.keptNotes.length) parts.push(`Kept your own notes for ${r.keptNotes.join(', ')}.`);
+      if (r.skipped.length) parts.push(`Skipped: ${r.skipped.join('; ')}.`);
+      setMsg(parts.join(' ') || 'Nothing to add.');
     } catch (e) {
       setMsg(e.message || String(e));
     }
@@ -109,6 +131,15 @@ export default function Settings({ settings }) {
           <button className="btn ghost" onClick={() => fileRef.current?.click()}>Import</button>
         </div>
         <input ref={fileRef} type="file" hidden onChange={onFile} />
+      </section>
+
+      <section className="box">
+        <h3>Add roots from a file</h3>
+        <p className="muted small">A roots file adds roots with their notes and switches them on. Unlike Import, it doesn’t replace anything: your progress and anything you already wrote stay as they are.</p>
+        <div className="row-btns">
+          <button className="btn ghost" onClick={() => rootsRef.current?.click()}>Add roots</button>
+        </div>
+        <input ref={rootsRef} type="file" hidden onChange={onRootsFile} />
       </section>
 
       <section className="box">

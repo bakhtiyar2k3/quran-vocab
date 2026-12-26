@@ -9,6 +9,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { newCardState, rate, State, weakness, strengthOf } from './srs';
 import { uuid } from './arabic';
 import { loadQuran } from './quran';
+import { parseGroups } from './groups';
 
 export let db = null;
 export let memoryOnly = false;
@@ -242,7 +243,9 @@ export const setFormGroup = (id, lemma, gid) => updateRoot(id, (r) => {
 
 // Replace a root's groups with a pasted plan (see groups.js). Groups whose title matches an
 // existing one keep their id and on/off switch; otherwise only the first group starts switched on.
-export const applyGroups = (id, plan) => updateRoot(id, (r) => {
+export const applyGroups = (id, plan) => updateRoot(id, (r) => putGroups(r, plan));
+
+function putGroups(r, plan) {
   const old = new Map((r.groups || []).map((g) => [g.title.trim().toLowerCase(), g]));
   const hadGroups = old.size > 0;
   const groups = plan.groups.map((p, i) => {
@@ -260,7 +263,54 @@ export const applyGroups = (id, plan) => updateRoot(id, (r) => {
     if (!kept.has(g.id) && (g.notes || '').trim()) r.notes = `${(r.notes || '').trim()}\n\n[From removed group “${g.title}”]\n${g.notes.trim()}`.trim();
   }
   return r;
-});
+}
+
+/* ---------------- roots file (add roots without touching anything else) ---------------- */
+// Unlike a backup, which replaces everything, a roots file only adds:
+//   { app: 'quran-vocab', type: 'roots', version: 1,
+//     roots: [{ id, notes?, groups?, myTitle?, forms?: { [lemma]: { myMeaning } } }] }
+// `groups` is a "Paste groups" block (see groups.js) for big roots; its overview becomes the notes.
+// Roots you've never started are switched on, in file order, so their new forms come up in that
+// order. Anything you already wrote (notes, title, meanings, groups) is kept; the file only fills
+// what's empty. Paused roots stay paused.
+export async function importRootsFile(data) {
+  if (data?.app !== 'quran-vocab' || data.type !== 'roots') throw new Error('That isn’t a Quran Vocab roots file.');
+  const q = await loadQuran();
+  const base = Date.now();
+  const res = { added: [], filled: [], keptNotes: [], skipped: [] };
+  let n = 0;
+  for (const p of data.roots || []) {
+    const R = p?.id ? q.rootByBw(p.id) : null;
+    if (!R) { res.skipped.push(`${p?.id ?? '?'} (not a root)`); continue; }
+    const label = `#${R.rank} ${R.letters.replace(/ /g, '')}`;
+    const cur = await getRoot(p.id);
+    let next = structuredClone(cur);
+    const fresh = !cur.startedAt;
+    if (fresh) { next.studying = true; next.startedAt = base + n++; }
+    const hadNotes = !!(cur.notes || '').trim();
+    if (p.groups && !(cur.groups || []).length) {
+      const plan = parseGroups(p.groups, q, p.id);
+      if (plan.problems.length || plan.missing.length) {
+        res.skipped.push(`${label} groups (${[...plan.problems, ...plan.missing.map((L) => `${L.ar} not in any group`)].join('; ')})`);
+      } else {
+        if (hadNotes) plan.overview = '';
+        next = putGroups(next, plan);
+      }
+    }
+    const notes = (p.notes || '').trim();
+    if (notes && !hadNotes && !(next.notes || '').trim()) next.notes = notes;
+    if ((hadNotes && notes && cur.notes.trim() !== notes) || (hadNotes && p.groups)) res.keptNotes.push(label);
+    if (p.myTitle && !next.myTitle) next.myTitle = p.myTitle;
+    for (const [lemma, f] of Object.entries(p.forms || {})) {
+      if (!f?.myMeaning || !q.lemmaOf(p.id, lemma)) continue;
+      next.forms = next.forms || {};
+      if (!next.forms[lemma]?.myMeaning) next.forms[lemma] = { ...(next.forms[lemma] || {}), myMeaning: f.myMeaning };
+    }
+    await saveRoot(next);
+    (fresh ? res.added : res.filled).push(label);
+  }
+  return res;
+}
 
 /* ---------------- reviewing ---------------- */
 
