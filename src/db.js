@@ -3,10 +3,12 @@
 //  roots   one record per root you've touched: studying on/off, your notes, your meanings,
 //          forms you switched off. Roots you never touched have no record (= not started).
 //  cards   one per Qur'anic form of a root you've studied. Kept when you pause a root.
-//  logs    one per answer, for streaks, the daily goal and undo.
+//  logs    one per practice answer (plus undo / reset markers). Word colours come from these;
+//          see strength.js.
 import Dexie from 'dexie';
+import { useMemo } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { newCardState, rate, State, weakness, strengthOf } from './srs';
+import { computeStrengths } from './strength';
 import { uuid } from './arabic';
 import { loadQuran } from './quran';
 import { parseGroups } from './groups';
@@ -70,10 +72,6 @@ export async function openDb() {
 /* ---------------- settings ---------------- */
 
 export const DEFAULTS = {
-  dailyGoal: 20,
-  lessonSize: 20,
-  retention: 0.9,
-  maxInterval: 3650,
   showContext: true,
   theme: 'system',
   arSize: 'm',
@@ -114,6 +112,12 @@ export function dayEnd(t = Date.now()) {
 
 /* ---------------- roots & cards ---------------- */
 
+// Cards no longer carry a schedule. New ones still get an empty one so a phone that hasn't
+// updated yet doesn't trip over them.
+const emptyState = (now = Date.now()) => ({
+  due: now, stability: 0, difficulty: 0, elapsed_days: 0, scheduled_days: 0, learning_steps: 0, reps: 0, lapses: 0, state: 0, last_review: null,
+});
+
 export const blankRoot = (id) => ({ id, studying: false, startedAt: null, forms: {}, notes: '', myTitle: '', updatedAt: 0 });
 
 export async function getRoot(id) {
@@ -148,7 +152,7 @@ export async function syncCardsForRoot(state, q) {
     const c = byId.get(id);
     if (!c) {
       if (!active) return;
-      const s = newCardState();
+      const s = emptyState();
       put.push({ id, rootId: state.id, lemma: L.bw, s, due: s.due, state: s.state, mtime: 0, suspended: false, order: (state.startedAt || Date.now()) * 100 + i });
     } else if (c.suspended !== !active) {
       put.push({ ...c, suspended: !active });
@@ -314,142 +318,53 @@ export async function importRootsFile(data) {
 
 /* ---------------- reviewing ---------------- */
 
-export async function reviewCard(card, grade, settings, kind = 'recall') {
-  const now = new Date();
-  const { s } = rate(settings, card.s, grade, now);
-  const next = { ...card, s, due: s.due, state: s.state, mtime: +now };
-  const dev = await deviceId();
-  let logId;
-  await db.transaction('rw', db.cards, db.logs, db.outbox, async () => {
-    await db.cards.put(next);
-    logId = await db.logs.add({
-      uid: `${dev}-${uuid().slice(0, 13)}`, synced: 0, kind,
-      cardId: card.id, rootId: card.rootId, at: +now, rating: grade,
-      state: card.s.state, nextDue: s.due, stability: s.stability, difficulty: s.difficulty,
-    });
-    await mark([{ key: `c:${card.id}` }]);
-  });
-  return { card: next, logId };
-}
+/* ---------------- practice ---------------- */
 
-// Practising a card that isn't due yet: count the answer, leave its schedule alone.
-export const isFreePractice = (card, mode) => mode !== 'normal' && card.state === State.Review && card.due > dayEnd(Date.now());
+const logUid = async () => `${await deviceId()}-${uuid().slice(0, 13)}`;
 
-export async function logPractice(card, ok) {
-  const dev = await deviceId();
-  const id = await db.logs.add({
-    uid: `${dev}-${uuid().slice(0, 13)}`, synced: 0, kind: 'free',
-    cardId: card.id, rootId: card.rootId, at: Date.now(), rating: ok ? 3 : 1, state: card.s.state,
-  });
+// One 4-option answer. Returns its uid so it can be undone.
+export async function logAnswer(card, ok) {
+  const uid = await logUid();
+  await db.logs.add({ uid, synced: 0, kind: 'quiz', cardId: card.id, rootId: card.rootId, at: Date.now(), ok: !!ok });
   poke();
-  return id;
+  return uid;
 }
 
-export async function undoReview({ prev, logId }) {
-  await db.transaction('rw', db.cards, db.logs, db.outbox, async () => {
-    await db.cards.put({ ...prev, mtime: Date.now() });
-    await db.logs.delete(logId);
-    await mark([{ key: `c:${prev.id}` }]);
-  });
+// Undo is a record of its own rather than a delete, so an answer that already synced
+// to the laptop is taken back there too.
+export async function undoAnswer(uid) {
+  await db.logs.add({ uid: await logUid(), synced: 0, kind: 'undo', ref: uid, at: Date.now() });
+  poke();
 }
 
-// Cards for a lesson. No daily cap on new forms: what you pick to study is the limit.
-export async function buildQueue(settings, mode = 'normal', arg, arg2) {
-  const now = Date.now();
-  if (mode === 'weak') {
-    const cards = (await db.cards.toArray()).filter((c) => !c.suspended && c.state !== State.New);
-    return cards
-      .map((c) => [weakness(settings, c.s, new Date(now)), c])
-      .sort((a, b) => b[0] - a[0])
-      .slice(0, 20)
-      .map((x) => x[1]);
-  }
-  if (mode === 'practice') {
-    // Everything you've started, weakest first. Only cards that are due or still being learned
-    // get rescheduled; the rest is practice that leaves the schedule alone.
-    const cards = (await db.cards.toArray()).filter((c) => !c.suspended && c.state !== State.New);
-    return cards
-      .map((c) => [weakness(settings, c.s, new Date(now)), Math.random(), c])
-      .sort((a, b) => b[0] - a[0] || a[1] - b[1])
-      .map((x) => x[2]);
-  }
-  if (mode === 'root') {
-    const cards = await db.cards.where('rootId').equals(arg).toArray();
-    return cards.filter((c) => !c.suspended).sort((a, b) => a.order - b.order);
-  }
-  if (mode === 'group') {
-    const st = await db.roots.get(arg);
-    const cards = await db.cards.where('rootId').equals(arg).toArray();
-    return cards.filter((c) => !c.suspended && st?.forms?.[c.lemma]?.group === arg2).sort((a, b) => a.order - b.order);
-  }
-  const end = dayEnd(now);
-  const all = (await db.cards.toArray()).filter((c) => !c.suspended);
-  const learning = all.filter((c) => (c.state === State.Learning || c.state === State.Relearning) && c.due <= now + 20 * 60000).sort((a, b) => a.due - b.due);
-  const reviews = all.filter((c) => c.state === State.Review && c.due <= end).sort((a, b) => a.due - b.due);
-  const fresh = all.filter((c) => c.state === State.New).sort((a, b) => a.order - b.order);
-  // Spread new forms through the reviews.
-  const out = [...learning];
-  const every = fresh.length ? Math.max(1, Math.floor(reviews.length / fresh.length)) : 0;
-  let ni = 0;
-  reviews.forEach((r, i) => {
-    out.push(r);
-    if (every && (i + 1) % every === 0 && ni < fresh.length) out.push(fresh[ni++]);
-  });
-  while (ni < fresh.length) out.push(fresh[ni++]);
-  return out;
+// "Clear all colours": answers before this point stop counting, on every device.
+export async function clearColours() {
+  await db.logs.add({ uid: await logUid(), synced: 0, kind: 'reset', at: Date.now() });
+  poke();
 }
 
-/* ---------------- stats ---------------- */
-
-// Rough reviews per day your current cards will cost.
-export function reviewLoad(cards) {
-  let n = 0;
-  for (const c of cards) {
-    if (c.suspended) continue;
-    if (c.state === State.New) n += 0.3;
-    else if (c.state !== State.Review) n += 1;
-    else n += 1 / Math.max(1, c.s.scheduled_days || 1);
-  }
-  return Math.round(n);
+export function useStrengths() {
+  const logs = useLiveQuery(() => db.logs.toArray(), [], null);
+  return useMemo(() => (logs ? computeStrengths(logs) : null), [logs]);
 }
 
-export async function homeStats(settings) {
-  const now = Date.now();
-  const start = dayStart(now);
-  const end = dayEnd(now);
-  const [cards, roots, logsToday, recent] = await Promise.all([
-    db.cards.toArray(),
-    db.roots.toArray(),
-    db.logs.where('at').aboveOrEqual(start).toArray(),
-    db.logs.where('at').aboveOrEqual(now - 400 * 864e5).toArray(),
+// Words to practise: every switched-on word of the roots you're studying (or of one root / one
+// meaning group). Never-practised words first, in the order you started them; then the rest,
+// most mistakes first, shuffled within the same count. No limit.
+export async function buildQueue(mode = 'all', arg, arg2) {
+  const [all, logs, st] = await Promise.all([
+    db.cards.toArray(), db.logs.toArray(), mode === 'group' ? db.roots.get(arg) : null,
   ]);
-  const active = cards.filter((c) => !c.suspended);
-  const due = active.filter((c) => (c.state === State.Review ? c.due <= end : c.state !== State.New && c.due <= now + 20 * 60000)).length;
-  const fresh = active.filter((c) => c.state === State.New).length;
-  const strength = { new: 0, learning: 0, weak: 0, okay: 0, strong: 0 };
-  for (const c of active) strength[strengthOf(c.s)]++;
-
-  // Streak: consecutive days on which the daily goal was reached.
-  const perDay = new Map();
-  for (const l of recent) { const d = dayStart(l.at); perDay.set(d, (perDay.get(d) || 0) + 1); }
-  const goal = settings.dailyGoal;
-  let streak = 0;
-  let d = start;
-  if ((perDay.get(d) || 0) < goal) { const y = new Date(d); y.setDate(y.getDate() - 1); d = dayStart(+y + 5 * 3600e3); }
-  while ((perDay.get(d) || 0) >= goal) {
-    streak++;
-    const y = new Date(d);
-    y.setDate(y.getDate() - 1);
-    d = dayStart(+y + 5 * 3600e3);
-  }
-  const studying = roots.filter((r) => r.studying);
-  const future = active.filter((c) => c.state !== State.New && c.due > now).map((c) => c.due);
-  return {
-    done: logsToday.length, goal, streak, due, fresh, strength,
-    studyingRoots: studying.length, forms: active.length, load: reviewLoad(active),
-    nextDue: future.length ? Math.min(...future) : null,
-    weakCount: active.filter((c) => strengthOf(c.s) === 'weak').length,
-  };
+  let cards = all.filter((c) => !c.suspended);
+  if (mode === 'root') cards = cards.filter((c) => c.rootId === arg);
+  if (mode === 'group') cards = cards.filter((c) => c.rootId === arg && st?.forms?.[c.lemma]?.group === arg2);
+  const str = computeStrengths(logs);
+  const fresh = cards.filter((c) => !str.has(c.id)).sort((a, b) => a.order - b.order);
+  const seen = cards.filter((c) => str.has(c.id))
+    .map((c) => [str.get(c.id).n, Math.random(), c])
+    .sort((a, b) => b[0] - a[0] || a[1] - b[1])
+    .map((x) => x[2]);
+  return [...fresh, ...seen];
 }
 
 /* ---------------- backup ---------------- */
@@ -477,16 +392,6 @@ export async function restoreBackup(data) {
     ]);
   });
   poke();
-}
-
-export async function resetProgress() {
-  const now = Date.now();
-  await db.transaction('rw', db.cards, db.logs, db.outbox, async () => {
-    const cards = await db.cards.toArray();
-    await db.cards.bulkPut(cards.map((c) => { const s = newCardState(); return { ...c, s, due: s.due, state: s.state, mtime: now }; }));
-    await db.logs.clear();
-    await mark(cards.map((c) => ({ key: `c:${c.id}` })));
-  });
 }
 
 // This device only. With sync set up, the next sync brings everything back from the laptop.

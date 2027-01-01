@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { db, saveSettings, makeBackup, restoreBackup, importRootsFile, resetProgress, wipeDevice, memoryOnly } from '../db';
+import { db, saveSettings, makeBackup, restoreBackup, importRootsFile, clearColours, wipeDevice, memoryOnly } from '../db';
 import { saveTextFile } from '../platform';
 import { isDesk } from '../sync';
 import SyncPanel from './SyncPanel';
@@ -87,22 +87,9 @@ export default function Settings({ settings }) {
       {msg && <div className="note">{msg}</div>}
 
       <section className="box">
-        <h3>Learning</h3>
-        <div className="set-row" style={{ flexDirection: 'column', alignItems: 'stretch' }}>
-          <div className="label">Daily goal <span className="muted small">(answers a day — hit it to keep your streak)</span></div>
-          <Seg value={settings.dailyGoal} onChange={(v) => set({ dailyGoal: v })} options={[[10, '10'], [20, '20'], [30, '30'], [50, '50']]} />
-        </div>
-        <div className="set-row" style={{ flexDirection: 'column', alignItems: 'stretch' }}>
-          <div className="label">Lesson length</div>
-          <Seg value={settings.lessonSize} onChange={(v) => set({ lessonSize: v })} options={[[10, '10'], [20, '20'], [30, '30']]} />
-        </div>
+        <h3>Practice</h3>
         <Row label="Show the ayah with each word" hint="Turn off to test the bare word.">
           <Toggle on={settings.showContext} onChange={(on) => set({ showContext: on })} label="Show ayah" />
-        </Row>
-        <Row label="Target recall" hint="Higher means more reviews, fewer forgotten words.">
-          <select value={String(settings.retention)} onChange={(e) => set({ retention: Number(e.target.value) })}>
-            {[[0.85, '85%'], [0.9, '90%'], [0.93, '93%'], [0.95, '95%']].map(([v, l]) => <option key={v} value={String(v)}>{l}</option>)}
-          </select>
         </Row>
       </section>
 
@@ -145,7 +132,7 @@ export default function Settings({ settings }) {
       <section className="box">
         <h3>Start over</h3>
         <div className="row-btns">
-          <button className="btn ghost" onClick={async () => { if (confirm('Reset all progress? The roots you picked stay picked; every form goes back to new.')) { await resetProgress(); setMsg('Progress reset.'); } }}>Reset progress</button>
+          <button className="btn ghost" onClick={async () => { if (confirm('Clear all colours? Every word goes back to no colour, on all your devices. Your roots, notes and switched-on forms stay as they are.')) { await clearColours(); setMsg('Colours cleared.'); } }}>Clear all colours</button>
           <button className="btn red" onClick={async () => {
             const qn = synced ? 'Wipe this device? Your laptop keeps its copy and the next sync brings it back.' : 'Delete everything on this device? This can’t be undone.';
             if (confirm(qn)) { await wipeDevice(); setMsg('This device was wiped.'); }
@@ -155,7 +142,7 @@ export default function Settings({ settings }) {
 
       <p className="about">
         Quran Vocab 3 · {counts ? `${counts.roots} roots studying · ${counts.cards} cards · ${counts.logs} answers` : ''}{memoryOnly ? ' · preview (not saved)' : ''}
-        <br />Scheduling: FSRS. Morphology: <a href="https://corpus.quran.com" target="_blank" rel="noreferrer">Quranic Arabic Corpus</a> (GPL).
+        <br />Morphology: <a href="https://corpus.quran.com" target="_blank" rel="noreferrer">Quranic Arabic Corpus</a> (GPL).
         Text: <a href="https://tanzil.net" target="_blank" rel="noreferrer">Tanzil.net</a> (CC BY-ND 3.0). Word meanings: quran.com word-by-word. Translation: Sahih International.
       </p>
     </div>

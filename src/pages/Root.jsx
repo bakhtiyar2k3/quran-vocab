@@ -2,15 +2,16 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
   db, blankRoot, setStudying, setFormOff, setFormMeaning, setRootText, formActive,
-  setGroupOn, setGroupText, addGroup, moveGroup, deleteGroup, setFormGroup, applyGroups,
+  setGroupOn, setGroupText, addGroup, moveGroup, deleteGroup, setFormGroup, applyGroups, useStrengths,
 } from '../db';
-import { strengthOf, STRENGTH_LABEL, State, fmtInterval } from '../srs';
+import { rootLevel, LEVELS } from '../strength';
+import { WordPill, Dot } from '../colours';
+import { navAround } from '../nav';
 import { corpusLink } from '../quran';
 import { parseGroups } from '../groups';
 import { useQuran, FormOccurrences } from './Occurrences';
 import { Ar, Icon, Loading, Toggle, back, go, useToast } from '../ui';
 
-const PILL = { new: '', learning: 'orange', weak: 'red', okay: 'blue', strong: 'green' };
 const iso = (s) => `⁨${s}⁩`;
 
 function InlineEdit({ value, placeholder, onSave, className }) {
@@ -102,15 +103,7 @@ function NotesBox({ value, onSave, placeholder = 'Anything that helps you rememb
   );
 }
 
-function CardPill({ card }) {
-  if (!card) return null;
-  if (card.state === State.New) return <span className="pill">New</span>;
-  const k = strengthOf(card.s);
-  const next = card.due > Date.now() ? ` · ${fmtInterval(card.due - Date.now())}` : ' · due';
-  return <span className={`pill ${PILL[k]}`}>{STRENGTH_LABEL[k]}{next}</span>;
-}
-
-function FormRow({ q, bw, s, L, card, groups, editing, groupOn }) {
+function FormRow({ q, bw, s, L, card, groups, editing, groupOn, str }) {
   const f = s.forms?.[L.bw] || {};
   const off = !!f.off;
   const active = formActive(s, L.bw);
@@ -118,7 +111,7 @@ function FormRow({ q, bw, s, L, card, groups, editing, groupOn }) {
     <div className={`form ${s.studying && !active ? 'off' : ''}`}>
       <div className="form-top">
         {s.studying && groupOn && <Toggle on={!off} label="Study this form" onChange={(on) => setFormOff(bw, L.bw, !on)} />}
-        {s.studying && active && <CardPill card={card} />}
+        {s.studying && active && card && <WordPill s={str.get(card.id)} />}
         <Ar className="form-ar">{L.ar}</Ar>
       </div>
       <InlineEdit className="form-mean" value={f.myMeaning || L.gloss} placeholder="meaning" onSave={(v) => setFormMeaning(bw, L.bw, v === L.gloss ? '' : v)} />
@@ -137,7 +130,7 @@ function FormRow({ q, bw, s, L, card, groups, editing, groupOn }) {
   );
 }
 
-function GroupSection({ q, bw, s, g, idx, count, forms, cmap, groups, editing }) {
+function GroupSection({ q, bw, s, g, idx, count, forms, cmap, groups, editing, str }) {
   const on = g.on !== false;
   const [open, setOpen] = useState(on);
   const [sure, setSure] = useState(false);
@@ -180,7 +173,7 @@ function GroupSection({ q, bw, s, g, idx, count, forms, cmap, groups, editing })
           )}
           {forms.length === 0 && <p className="muted small">No forms in this group yet{editing ? '' : '. Tap “Edit groups” to move some here'}.</p>}
           <div className="gforms">
-            {forms.map((L) => <FormRow key={L.bw} q={q} bw={bw} s={s} L={L} card={cmap.get(L.bw)} groups={groups} editing={editing} groupOn={on} />)}
+            {forms.map((L) => <FormRow key={L.bw} q={q} bw={bw} s={s} L={L} card={cmap.get(L.bw)} groups={groups} editing={editing} groupOn={on} str={str} />)}
           </div>
         </>
       )}
@@ -237,12 +230,13 @@ export default function Root({ bw }) {
   const { q, err } = useQuran();
   const stored = useLiveQuery(async () => (await db.roots.get(bw)) ?? null, [bw], 'loading');
   const cards = useLiveQuery(() => db.cards.where('rootId').equals(bw).toArray(), [bw], []);
+  const str = useStrengths();
   const [editing, setEditing] = useState(false);
   const [pasting, setPasting] = useState(false);
   const toast = useToast();
 
   if (err) return <div className="page"><p className="err">{err}</p></div>;
-  if (!q || stored === 'loading') return <Loading />;
+  if (!q || stored === 'loading' || !str) return <Loading />;
   const r = q.rootByBw(bw);
   if (!r) return <div className="page"><p className="empty">Unknown root.</p></div>;
   const s = stored || blankRoot(bw);
@@ -254,6 +248,11 @@ export default function Root({ bw }) {
   const gids = new Set(groups.map((g) => g.id));
   const ungrouped = forms.filter((L) => !gids.has(s.forms?.[L.bw]?.group));
   const onForms = forms.filter((L) => { const gid = s.forms?.[L.bw]?.group; const g = groups.find((x) => x.id === gid); return !g || g.on !== false; }).length;
+  const level = s.studying ? rootLevel(cards.filter((c) => !c.suspended), str) : null;
+  // Arrows walk the list you opened this root from (e.g. only Studying); otherwise by rank.
+  const nav = navAround(bw);
+  const prev = nav ? (nav.prev && q.rootByBw(nav.prev)) : q.rootByRank(r.rank - 1);
+  const next = nav ? (nav.next && q.rootByBw(nav.next)) : q.rootByRank(r.rank + 1);
 
   const notesBox = (
     <section className="box">
@@ -270,11 +269,17 @@ export default function Root({ bw }) {
         <span style={{ width: 44 }} />
       </div>
       <div className="rootnav">
-        {[q.rootByRank(r.rank - 1), q.rootByRank(r.rank + 1)].map((x, i) => (x ? (
-          <button key={i} className="btn ghost sm" onClick={() => location.replace(`#/root/${encodeURIComponent(x.bw)}`)}>
-            {i === 0 && <Icon name="back" size={16} />}#{x.rank} <Ar>{x.letters.replace(/ /g, '')}</Ar>{i === 1 && <Icon name="chevron" size={16} />}
+        {prev ? (
+          <button className="btn ghost sm" onClick={() => location.replace(`#/root/${encodeURIComponent(prev.bw)}`)}>
+            <Icon name="back" size={16} />#{prev.rank} <Ar>{prev.letters.replace(/ /g, '')}</Ar>
           </button>
-        ) : <span key={i} />))}
+        ) : <span />}
+        {nav && <span className="navpos">{nav.label} · {nav.pos} of {nav.total}</span>}
+        {next ? (
+          <button className="btn ghost sm" onClick={() => location.replace(`#/root/${encodeURIComponent(next.bw)}`)}>
+            #{next.rank} <Ar>{next.letters.replace(/ /g, '')}</Ar><Icon name="chevron" size={16} />
+          </button>
+        ) : <span />}
       </div>
 
       <section className="rhead">
@@ -285,6 +290,7 @@ export default function Root({ bw }) {
           <span className="pill">#{r.rank} of {q.roots.length.toLocaleString()}</span>
           <span className="pill">{r.lemmas.length} form{r.lemmas.length > 1 ? 's' : ''}</span>
           {hasGroups && <span className="pill">{groups.length} group{groups.length > 1 ? 's' : ''}</span>}
+          {level != null && <span className="pill lv" style={{ '--lv': `var(--lv-${level})` }}><Dot level={level} />Weakest word: {LEVELS[level].label}</span>}
         </div>
       </section>
 
@@ -318,12 +324,12 @@ export default function Root({ bw }) {
           </div>
           {groups.map((g, i) => (
             <GroupSection key={g.id} q={q} bw={bw} s={s} g={g} idx={i} count={groups.length}
-              forms={forms.filter((L) => s.forms?.[L.bw]?.group === g.id)} cmap={cmap} groups={groups} editing={editing} />
+              forms={forms.filter((L) => s.forms?.[L.bw]?.group === g.id)} cmap={cmap} groups={groups} editing={editing} str={str} />
           ))}
           {ungrouped.length > 0 && (
             <section className="box">
               <h3>Ungrouped</h3>
-              {ungrouped.map((L) => <FormRow key={L.bw} q={q} bw={bw} s={s} L={L} card={cmap.get(L.bw)} groups={groups} editing={editing} groupOn />)}
+              {ungrouped.map((L) => <FormRow key={L.bw} q={q} bw={bw} s={s} L={L} card={cmap.get(L.bw)} groups={groups} editing={editing} groupOn str={str} />)}
             </section>
           )}
           {editing && (
@@ -338,7 +344,7 @@ export default function Root({ bw }) {
         <>
           <section className="box">
             <h3>Forms in the Qur’an</h3>
-            {forms.map((L) => <FormRow key={L.bw} q={q} bw={bw} s={s} L={L} card={cmap.get(L.bw)} groups={groups} editing={false} groupOn />)}
+            {forms.map((L) => <FormRow key={L.bw} q={q} bw={bw} s={s} L={L} card={cmap.get(L.bw)} groups={groups} editing={false} groupOn str={str} />)}
           </section>
           {notesBox}
           {forms.length > 1 && (

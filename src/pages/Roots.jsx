@@ -1,6 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { db, saveSettings, setStudying, reviewLoad } from '../db';
+import { db, saveSettings, setStudying, useStrengths } from '../db';
+import { rootLevel } from '../strength';
+import { Dot } from '../colours';
+import { setNavList } from '../nav';
 import { normAr } from '../arabic';
 import { useQuran } from './Occurrences';
 import { Ar, Icon, Loading, Toggle, go, useToast } from '../ui';
@@ -19,6 +22,7 @@ export default function Roots({ settings }) {
   const { q, err } = useQuran();
   const states = useLiveQuery(() => db.roots.toArray(), [], null);
   const cards = useLiveQuery(() => db.cards.toArray(), [], null);
+  const str = useStrengths();
   const [query, setQuery] = useSessionState('qv-roots-q', '');
   const [filter, setFilter] = useSessionState('qv-roots-f', 'all');
   // Where you were in the list, so coming back from a root lands you in the same spot.
@@ -46,8 +50,9 @@ export default function Roots({ settings }) {
     const y = saved.current?.y;
     if (y) requestAnimationFrame(() => requestAnimationFrame(() => window.scrollTo(0, y)));
   }, [q, states, cards]);
-  const open = (bw) => {
+  const open = (bw, ids, label) => {
     try { sessionStorage.setItem('qv-roots-pos', JSON.stringify({ y: window.scrollY, limit })); } catch { /* fine */ }
+    setNavList(ids, label);
     go(`/root/${encodeURIComponent(bw)}`);
   };
   useEffect(() => {
@@ -59,11 +64,13 @@ export default function Roots({ settings }) {
   });
 
   if (err) return <div className="page"><p className="err">Qur’an data missing: {err}</p></div>;
-  if (!q || !states || !cards) return <Loading />;
+  if (!q || !states || !cards || !str) return <Loading />;
 
   const st = new Map(states.map((s) => [s.id, s]));
   const studying = states.filter((s) => s.studying);
   const activeCards = cards.filter((c) => !c.suspended);
+  const cardsOf = new Map();
+  for (const c of activeCards) { if (!cardsOf.has(c.rootId)) cardsOf.set(c.rootId, []); cardsOf.get(c.rootId).push(c); }
   const nq = query.trim();
   const nflat = flat(nq);
   const nlow = nq.toLowerCase();
@@ -74,6 +81,8 @@ export default function Roots({ settings }) {
   if (filter === 'studying') list = list.filter((x) => st.get(x.r.bw)?.studying);
   if (filter === 'new') list = list.filter((x) => !st.get(x.r.bw)?.startedAt);
   list = [...list].sort((a, b) => (sort === 'freq-asc' ? a.r.count - b.r.count || b.r.rank - a.r.rank : a.r.rank - b.r.rank));
+  const listIds = list.map((x) => x.r.bw);
+  const listLabel = nq ? 'Search' : { all: 'All roots', studying: 'Studying', new: 'Not started' }[filter];
 
   const toggle = async (r, on) => {
     await setStudying(r.bw, on);
@@ -94,7 +103,7 @@ export default function Roots({ settings }) {
       </div>
       {studying.length > 0 && (
         <p className="muted small">
-          Studying <b>{studying.length}</b> root{studying.length > 1 ? 's' : ''} · {activeCards.length} forms · ≈{reviewLoad(activeCards)} reviews a day
+          Studying <b>{studying.length}</b> root{studying.length > 1 ? 's' : ''} · {activeCards.length} words
         </p>
       )}
       <div className="sticky">
@@ -114,10 +123,10 @@ export default function Roots({ settings }) {
           const s = st.get(r.bw);
           const on = !!s?.studying;
           return (
-            <div key={r.bw} className={`rrow ${on ? 'studying' : ''}`} onClick={() => open(r.bw)}>
+            <div key={r.bw} className={`rrow ${on ? 'studying' : ''}`} onClick={() => open(r.bw, listIds, listLabel)}>
               <div className="rbadge"><Ar className="root-letters">{r.letters}</Ar></div>
               <div className="rmain">
-                <div className="rtitle">{s?.myTitle || r.title || '—'}</div>
+                <div className="rtitle">{on && <Dot level={rootLevel(cardsOf.get(r.bw) || [], str)} />} {s?.myTitle || r.title || '—'}</div>
                 <div className="rmeta">
                   <span className="freq">{r.count.toLocaleString()}×</span>
                   <span>· #{r.rank}</span>
